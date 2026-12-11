@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf B – Werkstatt &amp; Showroom · Kawentsmanns Café &amp; Tagesbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4F1}
+a{color:#1F1A1C}a:hover{color:#7A2343}
+.nl{color:#1F1A1C;text-decoration:none;font-weight:500;font-size:15px;padding:12px 2px}
+.nl:hover{color:#7A2343}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-weight:700;font-size:15px;text-decoration:none;box-sizing:border-box;letter-spacing:.3px}
+.vt{cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;min-height:48px;padding:0 18px;border:0;border-left:3px solid transparent;width:100%}
+.lbl{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: 'DM Sans', sans-serif; color: #1F1A1C; background: #F7F4F1; overflow: hidden">
+
+<!-- Header -->
+<header style="background: #F7F4F1; border-bottom: 1px solid #1F1A1C">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px">
+<a href="#top" aria-label="Startseite"><img src="../img/logo-ink.png" alt="Kawentsmanns Café &amp; Tagesbar" style="height: 46px; width: auto; display: block"></a>
+<nav aria-label="Hauptnavigation" style="display: flex; flex-wrap: wrap; gap: 4px 28px">
+<a class="nl" href="#karte">Speisekarte</a>
+<a class="nl" href="#zeiten">Öffnungszeiten</a>
+<a class="nl" href="#raum">Der Raum</a>
+<a class="nl" href="#werkstatt">Werkstatt</a>
+<a class="nl" href="#besuch">Besuch</a>
+</nav>
+<a href="#zeiten" class="cta" style="background: #1F1A1C; color: #F7F4F1; min-height: 44px; padding: 0 18px; border-radius: 999px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{dot}}"></span>{{status}}</a>
+</div>
+</header>
+
+<!-- Hero -->
+<section id="top" style="max-width: 1320px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="lbl" style="color: #7A2343">Nº 01 — Spiekerhof 15–17 · Münster-Altstadt</span>
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(72px, 10vw, 148px); line-height: 0.86; text-transform: uppercase; letter-spacing: -1px">Café.<br>Tagesbar.<br><span style="color: #7A2343">Showroom.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; max-width: 520px">Ein Ort zum Entschleunigen, gebaut von einer Möbelmanufaktur. Guter Kaffee, ehrliches Essen, schöne Drinks – an Tischen, die wir selbst geplant, geschweißt und geschliffen haben.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border: 1px solid #1F1A1C">
+<a href="#karte" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: #EBC3CD; color: #1F1A1C">
+<span class="lbl">Am häufigsten gefragt</span>
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase">Speisekarte →</span>
+<span style="font-size: 15px">Frühstück, Stullen, Kuchen, Drinks &amp; Wein</span>
+</a>
+<a href="#zeiten" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: #F7F4F1; color: #1F1A1C; border-left: 1px solid #1F1A1C">
+<span class="lbl">{{today}}</span>
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase">Öffnungszeiten →</span>
+<span style="font-size: 15px">Täglich ab 9:30 · Fr &amp; Sa bis 24 Uhr</span>
+</a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="grid-row: span 2; position: relative">
+<img src="../img/ambiente-bar.jpg" alt="Gastraum mit Eichentischen und bordeauxfarbener Theke" style="width: 100%; height: 100%; min-height: 520px; object-fit: cover; display: block">
+<span class="lbl" style="position: absolute; left: 14px; bottom: 14px; background: #F7F4F1; padding: 8px 10px">Theke · Bordeaux · eigene Fertigung</span>
+</div>
+<img src="../img/cappuccino.jpg" alt="Cappuccino in hellblauer Tasse" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+<img src="../img/ambiente-sitzecke.jpg" alt="Sitzecke mit rosa Stühlen" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+</div>
+</section>
+
+<!-- Band -->
+<div style="background: #1F1A1C; color: #F7F4F1">
+<div style="max-width: 1320px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: 0.5px">
+<span>Frühstück bis 17 Uhr</span><span style="color: #EBC3CD">✕</span><span>Kawentsbrett ab 15 Uhr</span><span style="color: #EBC3CD">✕</span><span>Fr &amp; Sa bis Mitternacht</span><span style="color: #EBC3CD">✕</span><span>Keine Reservierung</span><span style="color: #EBC3CD">✕</span><span>Nur Kartenzahlung</span>
+</div>
+</div>
+
+<!-- Speisekarte -->
+<section id="karte" style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; border-bottom: 1px solid #1F1A1C; padding-bottom: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl" style="color: #7A2343">Nº 02 — Karte 2026</span><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7vw, 96px); line-height: 0.9; text-transform: uppercase">Speisekarte</h2></div>
+<a class="cta" href="https://cafe.kawentsmann.de/wp-content/uploads/2026/10/Speisekarte2026.pdf" style="border: 1px solid #1F1A1C; color: #1F1A1C">PDF herunterladen ↓</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div role="tablist" aria-label="Kategorien" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+<button class="vt" role="tab" aria-selected="{{t.active}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+<p style="margin: 18px 0 0; font-size: 14px; line-height: 1.6; padding: 0 18px">Alle Preise in Euro inkl. MwSt. Allergene erfragst du bei unserem Team.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; columns: 400px 2; column-gap: 48px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="break-inside: avoid; margin-bottom: 40px">
+<h3 style="margin: 0 0 4px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">{{g.t}}</h3>
+<sc-if value="{{g.hasS}}" hint-placeholder-val="{{true}}"><p class="lbl" style="margin: 0 0 10px; color: #7A2343; line-height: 1.6; text-transform: none; letter-spacing: 0.3px">{{g.s}}</p></sc-if>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid #d8cfc9">
+<div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 16px">{{it.n}}</div><sc-if value="{{it.hasD}}" hint-placeholder-val="{{true}}"><div style="font-size: 14px; line-height: 1.5; color: #5a4f53; margin-top: 2px">{{it.d}}</div></sc-if></div>
+<div style="font-family: 'DM Mono', monospace; font-size: 15px; white-space: nowrap">{{it.p}}</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- Der Raum -->
+<section id="raum" style="background: #EBC3CD; padding: 96px 0">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: end; justify-content: space-between">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px"><span class="lbl" style="color: #7A2343">Nº 03 — Der Raum</span><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(52px, 6vw, 88px); line-height: 0.9; text-transform: uppercase">Vom Stempelladen zum Wohnzimmer der Altstadt</h2></div>
+<p style="flex: 1 1 380px; margin: 0; font-size: 18px; line-height: 1.7">Wo jahrzehntelang Stempel Weichert zu Hause war, steht heute unser Café: viel Platz drinnen, zwei Terrassen an der Aa, Blick Richtung Dom. Jedes Möbelstück erzählt, was unsere Werkstatt kann.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="../img/innenraum.jpg" alt="Gastraum mit rosa Decke und Eichentischen" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">01 · Eiche</span><span style="font-size: 16px; line-height: 1.55">„Wir können alle Hölzer, aber wir lieben Eiche.“ Tischplatten in Blumen-, Kreis- oder Quadratform.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="../img/decke-logo.jpg" alt="Rosa Decke mit Kawentsmann-Schriftzug" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">02 · Rosa &amp; Blau</span><span style="font-size: 16px; line-height: 1.55">Rosa Decke, hellblaues Geschirr, bordeauxfarbene Theke – und im Waschraum ein Zirkuszelt.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="../img/zapfanlage.jpg" alt="Zapfanlage und Siebträger an der Theke" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">03 · Stahl</span><span style="font-size: 16px; line-height: 1.55">Gestelle mit Stern-, Herz- und Kreisformen, pulverbeschichtet in unserer eigenen Schlosserei.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="../img/gast-kaffee.jpg" alt="Gast mit Kaffee an einem Holztisch" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">04 · Zeit</span><span style="font-size: 16px; line-height: 1.55">Bedienung am Tisch, keine Reservierung, kein Druck. Bleib, so lange du magst.</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- Öffnungszeiten -->
+<section id="zeiten" style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="lbl" style="color: #7A2343">Nº 04 — Öffnungszeiten</span>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7vw, 96px); line-height: 0.9; text-transform: uppercase">Täglich<br>ab 9:30</h2>
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{dot}}"></span>{{status}}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; max-width: 440px">Frühstück, Stullen, Sandwiches und Waffeln bis 17 Uhr. Ab 15 Uhr kommt das Kawentsbrett auf den Tisch, am Wochenende bleibt die Tagesbar bis Mitternacht geöffnet.</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; border-top: 2px solid #1F1A1C">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="7">
+<div style="{{h.style}}"><span>{{h.day}}</span><span style="font-family: 'DM Mono', monospace">{{h.time}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<!-- Werkstatt -->
+<section id="werkstatt" style="background: #1F1A1C; color: #F7F4F1; padding: 96px 0">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 48px">
+<img src="../img/team.jpg" alt="Das Kawentsmann-Team vor der Werkstatt in Nottuln" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; display: block">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px"><span class="lbl" style="color: #EBC3CD">Nº 05 — Die Werkstatt hinter dem Café</span><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: 0.9; text-transform: uppercase">Menschen statt Fließbänder</h2></div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #e9e2de">Seit 2016 bauen wir im Münsterland Möbel: in eigener Tischlerei, Schlosserei und Pulverbeschichtung in Nottuln. Über 40 Menschen planen, schweißen, schleifen und ölen dort – für Wohnungen, Küchen, Büros und Gastronomien.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #e9e2de">Das Kawentsmanns ist unser Showroom zum Anfassen. Gefällt dir ein Tisch, eine Bank oder ein Hocker? Fast alles kannst du kaufen – in deinem Wunschmaß und in vielen RAL-Farben.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="cta" href="https://kawentsmann.de/" style="background: #EBC3CD; color: #1F1A1C">Zum Onlineshop</a><a class="cta" href="https://kawentsmann.de/pages/termin-buchen" style="border: 1px solid #F7F4F1; color: #F7F4F1">Beratungstermin</a></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<figure style="margin: 0"><img src="../img/werkstatt-metall.jpg" alt="Schweißer in der Metallwerkstatt" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption class="lbl" style="padding-top: 10px; color: #cfc6c2">Schlosserei · Nottuln</figcaption></figure>
+<figure style="margin: 0"><img src="../img/skizze.jpg" alt="Skizze eines Tisches auf Papier" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption class="lbl" style="padding-top: 10px; color: #cfc6c2">Planung · Kawentshaus</figcaption></figure>
+<figure style="margin: 0"><img src="../img/tisch-talon.jpg" alt="Esstisch aus Eiche mit rosa Gestell" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption class="lbl" style="padding-top: 10px; color: #cfc6c2">Massivholz &amp; Stahl</figcaption></figure>
+<figure style="margin: 0"><img src="../img/schneidebrett.jpg" alt="Schneidebretter aus Eiche" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption class="lbl" style="padding-top: 10px; color: #cfc6c2">Kleines für zuhause</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- Partner -->
+<section style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; border-bottom: 1px solid #1F1A1C; padding-bottom: 22px"><div style="display: flex; flex-direction: column; gap: 10px"><span class="lbl" style="color: #7A2343">Nº 06 — Gemacht mit</span><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 80px); line-height: 0.9; text-transform: uppercase">Handwerk auf dem Teller</h2></div><p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 440px">Wir arbeiten mit Leuten, die ihr Handwerk so ernst nehmen wie wir unseres.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0">
+<div style="padding: 26px 24px 26px 0; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #d8cfc9"><span class="lbl" style="color: #7A2343">Kaffee</span><h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 34px; text-transform: uppercase">Black Yum</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Eine eigene Hausröstung, exklusiv für uns kreiert.</p></div>
+<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #d8cfc9"><span class="lbl" style="color: #7A2343">Kuchen</span><h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 34px; text-transform: uppercase">Millies Backstube</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Zimtschnecken, Obstkuchen und New York Cheesecake.</p></div>
+<div style="padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #d8cfc9"><span class="lbl" style="color: #7A2343">Herzhaftes</span><h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 34px; text-transform: uppercase">Fischbrathalle</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Till liefert Pulled Lachs und Komponenten für Stullen und Sandwiches.</p></div>
+<div style="padding: 26px 0 26px 24px; display: flex; flex-direction: column; gap: 10px"><span class="lbl" style="color: #7A2343">Wein</span><h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 34px; text-transform: uppercase">Emil Bauer</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">Grauburgunder und Rosé „Kawentsmann“ aus der Pfalz.</p></div>
+</div>
+</section>
+
+<!-- Stimmen -->
+<section style="background: #9DB4CC; padding: 96px 0">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px"><span class="lbl">Google · über 260 Bewertungen</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 160px; line-height: 0.85">4,7</span><span style="font-size: 17px; font-weight: 700">von 5 Sternen</span></div>
+<div style="flex: 3 1 600px; display: flex; flex-direction: column; gap: 28px">
+<blockquote style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; text-transform: uppercase">„Super gemütlich, leckerer Kaffee und sehr freundliches Personal.“</blockquote>
+<span class="lbl">Inga B. · Google</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; border-top: 1px solid #1F1A1C; padding-top: 22px">
+<p style="margin: 0; font-size: 16px; line-height: 1.6">„Zentral, großzügig, großer Außenbereich, faire Preise.“<br><span class="lbl">Alexander W.</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">„Das Warten lohnt sich für den super cremigen Cheesecake.“<br><span class="lbl">RUMS Münster</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">„Sehr leckere Sandwiches und ein sehr hipper Laden.“<br><span class="lbl">Restaurant Guru</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Besuch -->
+<section id="besuch" style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span class="lbl" style="color: #7A2343">Nº 07 — Besuch</span>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 80px); line-height: 0.9; text-transform: uppercase">Spiekerhof 15–17</h2>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #e4ddd8; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #5a4f53">Karte einbetten</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; font-size: 16px; line-height: 1.6">
+<p style="margin: 0"><span class="lbl" style="color: #7A2343">Adresse</span><br>Spiekerhof 15–17<br>48143 Münster</p>
+<p style="margin: 0"><span class="lbl" style="color: #7A2343">Kontakt</span><br><a href="tel:+4925196280270">0251 96280270</a><br><a href="mailto:gastro@kawentsmann.de">gastro@kawentsmann.de</a></p>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #1F1A1C">
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich reservieren?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Nein – komm einfach vorbei. Drinnen und auf den Terrassen findet sich fast immer ein Platz.</p></details>
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich bar zahlen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Bei uns ist ausschließlich Kartenzahlung möglich.</p></details>
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Gibt es vegane Optionen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Ja: Zimtschnecken und Kastenkuchen des Tages sind vegan, Kaffee gibt es mit Haferdrink.</p></details>
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Wo parke ich am besten?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Die Altstadt erreichst du am besten zu Fuß oder mit dem Rad. Parkhäuser liegen wenige Gehminuten entfernt.</p></details>
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich die Möbel kaufen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Ja. Sprich unser Team an oder besuche kawentsmann.de.</p></details>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #1F1A1C; color: #F7F4F1">
+<div style="max-width: 1320px; margin: 0 auto; padding: 56px 32px 32px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between; align-items: flex-start">
+<img src="../img/logo-weiss.png" alt="Kawentsmanns Café &amp; Tagesbar" style="height: 56px; width: auto">
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px"><span class="lbl" style="color: #EBC3CD">Öffnungszeiten</span><span>Mo–Do 9:30–21:00</span><span>Fr–Sa 9:30–24:00</span><span>So 9:30–20:00</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px"><span class="lbl" style="color: #EBC3CD">Social</span><a href="https://www.instagram.com/kawentsmann/" style="color: #F7F4F1">Instagram @kawentsmann</a><a href="https://www.facebook.com/kawentsmann" style="color: #F7F4F1">Facebook</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px"><span class="lbl" style="color: #EBC3CD">Manufaktur</span><a href="https://kawentsmann.de/" style="color: #F7F4F1">kawentsmann.de</a><a href="https://kawentsmann.de/pages/team" style="color: #F7F4F1">Team</a></div>
+</div>
+<div style="border-top: 1px solid #4a4245; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #cfc6c2"><span>© 2026 KAWENTSMANN Gastro GmbH</span><a href="#impressum" style="color: #cfc6c2">Impressum</a><a href="https://kawentsmann.de/policies/privacy-policy" style="color: #cfc6c2">Datenschutz</a></div>
+</div>
+</footer>
+</div>
+</template>
+<script src="../dc-runtime.js"></script>
+<script>
+const MENU = [
+{id:'fruehstueck',label:'Frühstück',groups:[
+ {t:'Zum Frühstück',s:'Bis 17:00 Uhr',items:[
+  ['Brotkorb','Drei Scheiben Brot mit Butter, Margarine oder Kräuterbutter','4,50'],
+  ['Bircher Müsli','Haferflocken, Apfel, Hafermilch, Nüsse und Honig, serviert im Weckglas','4,90']]},
+ {t:'Ergänze dein Frühstück',s:'(V) = vegetarisch',items:[
+  ['Frischkäse (V)','','1,50'],['Gouda (V)','','2,00'],['Brie (V)','','2,00'],['Tomaten-Paprika-Hirtenkäse-Aufstrich (V)','','2,00'],['Curry-Dattel-Aufstrich (V)','','2,00'],['Avocado-Creme (V)','','2,50'],['Italienische Salami','','3,00'],['Serrano-Schinken','','3,50'],['Pulled Lachs','','3,50'],['Fruchtaufstrich (V)','','1,50'],['Nutella','','1,50'],['Ein gekochtes Ei (V)','','1,50'],['Zwei Spiegeleier (V)','','3,90'],['Rührei aus drei Eiern (V)','','4,90']]}]},
+{id:'herzhaft',label:'Stullen & Sandwiches',groups:[
+ {t:'Stullen',s:'Bis 17:00 Uhr',items:[['Strammer-Max','Mit Butter, Serrano-Schinken und zwei Spiegeleiern','10,90'],['Brie-Dattel-Stulle','Mit Curry-Dattel-Aufstrich, Brie, Walnüssen, Rucola und Honig','10,90'],['Avocado-Tomate-Stulle (V)','Mit gesmashter Avocado, frischer Zitrone, Meersalz, Pfeffer und marinierten Tomatenwürfeln','11,90'],['+ Burrata','','3,20'],['+ Serrano-Schinken','','3,50'],['+ gekochtes Ei','','1,50']]},
+ {t:'Sandwiches',s:'Bis 17:00 Uhr · auf geröstetem Sauerteigbrot mit Komponenten der Fischbrathalle, dazu ein kleiner Tagessalat',items:[['Käse-Max','Mit geschmolzenem Gouda, Butter und hausgemachtem Dip','7,90'],['Käse-Schinken-Max','Mit Gouda, Serrano-Schinken, Butter, eingelegten Rotweinzwiebeln und hausgemachtem Dip','9,90'],['Pulled Lachs-Sandwich','Mit heiß geräuchertem Lachs, Honig-Senf-Marinade, Rotweinzwiebeln und frischem Salat','12,90'],['Tomate-Paprika-Hirtenkäse-Sandwich','Mit Tomaten-Paprika-Hirtenkäse-Paste, Rotweinzwiebeln und frischem Salat','10,90']]},
+ {t:'Wechselndes Tagesgericht',s:'Bis 17:00 Uhr · nur solange der Vorrat reicht',items:[['Täglich wechselnd','Frag unser Team, was es heute gibt','']]},
+ {t:'Zum Teilen',s:'Ab 15:00 Uhr',items:[['Kawentsbrett mit Käseauswahl','Brotkorb mit Kräuterbutter, Oliven, Gewürzgurken und Dattel-Curry-Dip','17,50'],['Kawentsbrett mit Käse- und Wurstauswahl','Brotkorb mit Kräuterbutter, Oliven, Gewürzgurken und Dattel-Curry-Dip','17,50']]}]},
+{id:'suess',label:'Kuchen & Waffeln',groups:[
+ {t:'Kuchen & Süßes',s:'Wechselnde Auswahl in der Kuchenvitrine: Croissants, Zimtschnecken, Obstkuchen und New York Cheesecake. Tipp: Zimtschnecken und Kastenkuchen des Tages sind vegan.',items:[['+ Kugel Eis','','2,00'],['+ Portion Sahne','','0,50'],['+ Karamellsoße','','0,50'],['+ Fruchtaufstrich','','1,50'],['+ Erdbeer- oder Himbeerpüree','','0,50']]},
+ {t:'Waffeln',s:'Bis 17:00 Uhr',items:[['Frische Waffeln mit Puderzucker','','4,50'],['+ Sahne','','0,50'],['+ Kugel Eis','','2,00'],['+ Heiße Kirschen','','1,50'],['+ Nutella','','1,50'],['+ Karamellsoße','','0,50']]}]},
+{id:'kaffee',label:'Kaffee & Tee',groups:[
+ {t:'Kaffee & Co.',s:'Alle Kaffeespezialitäten auch entkoffeiniert · Haferdrink (+0,20) oder laktosefreie Milch',items:[['Espresso','','2,70'],['Doppelter Espresso','','3,50'],['Espresso Macchiato','','2,90'],['Americano','','3,50'],['Café Crème','','3,50'],['Cortado','','3,80'],['Cappuccino','','3,90'],['Milchkaffee','','4,70'],['Latte Macchiato','','4,90'],['Flat White','','4,50'],['Heiße Schokolade','+ Sahne oder Marshmallows 0,50','4,20'],['Chai Latte','','5,00'],['Matcha Latte','','5,90'],['Choc Moc','','5,50'],['Affogato','Espresso · Vanilleeis','4,50'],['+ Vanille-, Haselnuss- oder Karamellsirup','','0,70']]},
+ {t:'Iced Kaffee & Co.',s:'',items:[['Iced Americano','','3,40'],['Iced Latte','+ doppelter Shot 1,00','4,70'],['Iced Matcha Latte','+ Erdbeer- oder Mangopüree 0,60','5,90'],['Iced Chai Latte','','5,00'],['Iced Solero','Maracujasaft, Hafermilch','4,70']]},
+ {t:'Tee',s:'',items:[['Earl Grey','Schwarztee','3,90'],['Japan Sencha','Grüntee','3,90'],['Gourmet-Kräuter','Kräutertee','3,90'],['Früchteparadies','Früchtetee','3,90']]},
+ {t:'Frisch aufgebrüht',s:'',items:[['Frischer Minztee','','4,10'],['Frischer Ingwertee','','4,10'],['Heiße Zitrone mit Ingwer','Mit Bio-Ingwershot, frischer Zitrone und Ingwer','4,20']]}]},
+{id:'kalt',label:'Limo, Saft & Bier',groups:[
+ {t:'Hausgemachtes',s:'Schorlen & Limos · 0,5 l',items:[['Apfel-Holunder-Minz-Schorle','','5,90'],['Mango-Maracuja-Schorle','','5,90'],['Holunder-Gurken-Schorle','','5,90'],['Heidelbeer-Lavendel-Zitronenlimo','','5,90'],['Basilikum-Zitronenlimo','','5,90'],['Mango-Ingwer-Zitronenlimo','','5,90']]},
+ {t:'Kaltgetränke',s:'',items:[['Viva con Agua (laut/leise)','0,33 l / 0,75 l','3,20 / 5,90'],['Bio-Ingwershot','5 cl','2,90'],['Säfte','Apfel, Mango, Maracuja, Rhabarber · 0,2 l','3,50'],['Saftschorle','0,4 l','4,50'],['Frisch gepresster O-Saft','0,2 l','4,90'],['Coca-Cola / Cola Zero','0,2 l','3,30']]},
+ {t:'Bier',s:'',items:[['Bitburger Pils vom Fass','0,2 l / 0,4 l','3,00 / 5,00'],['Benediktiner Hell vom Fass','0,3 l / 0,5 l','3,50 / 5,50'],['Benediktiner Hell alkoholfrei','0,33 l','4,20'],['Benediktiner Weißbier','0,5 l','5,90'],['Benediktiner Weißbier alkoholfrei','0,5 l','5,90'],['Bitburger Pils alkoholfrei','0,33 l','4,00'],['Bitburger Radler alkoholfrei','0,33 l','4,00']]}]},
+{id:'drinks',label:'Spritz & Cocktails',groups:[
+ {t:'Aperitifs & Drinks',s:'',items:[['Aperol Spritz','Aperol, Prosecco, Soda','8,50'],['Kawentsmann’s Spritz','Gin, Prosecco, Heidelbeere, Lavendel, frische Gurke, Soda','9,00'],['Pornstar Spritz','Passoã, Prosecco, Maracujasaft, Vanille','9,50'],['Sarti Spritz','Sarti Rosa, Prosecco, Soda','8,50'],['Lillet Wild Berry','Lillet Blanc, Wild Berry, frische Beeren','8,50'],['Limoncello Spritz','Limoncello, Prosecco, Soda','8,50'],['Sekt Mate / Maracuja','Sekt, Mate- oder Maracujasaft','8,00']]},
+ {t:'Cocktails & Longdrinks',s:'',items:[['Espresso Martini','Vodka, Kaffeelikör, Espresso · + Kugel Vanilleeis 2,00','9,00'],['Pornstar Martini','Vanillevodka, Passionsfrucht, Limette, Prosecco','10,00'],['Moscow Mule','Vodka, Ginger Beer, Ingwer, Limette, frische Gurke','9,00'],['Gin Tonic','Malfy Gin, Tonic Water','8,50']]},
+ {t:'Alkoholfreie Drinks',s:'',items:[['Arancia Spritz','Orangenaperitif, Prosecco 0,0 %, Soda','8,50'],['Kawentsmann’s Spritz alkoholfrei','Alkoholfreier Gin, Prosecco 0,0 %, Heidelbeere, Lavendel, Gurke, Soda','9,00']]},
+ {t:'Spirituosen',s:'2 cl',items:[['Sasse Lagerkorn','','4,00'],['Sasse Kakao-Nuss','','4,00'],['Limoncello Asino Nero','Aus sardinischen Zitronen, handgemacht in Münster','4,00'],['Ingwer-Likör','','3,00'],['Frangelico','','3,50'],['Sambuca','','4,00'],['Tequila','','4,00']]}]},
+{id:'wein',label:'Wein & Schaumwein',groups:[
+ {t:'Weißwein',s:'0,2 l / 0,75 l',items:[['Grauburgunder „Kawentsmann“','Emil Bauer, Pfalz · Apfel und reife Birne, gehaltvoll und säurearm','7,50 / 26,00'],['Weißer Burgunder „Edition Filet A“','Uli Metzger, Pfalz · Gelbe Früchte, elegant, milde Säure','8,50 / 29,00'],['Sauvignon Blanc „Spiessling“','Spiess, Pfalz · Stachelbeere und reife Tropenfrüchte','8,50 / 29,00'],['Lugana „San Benedetto“','Zenato, Venetien · Grapefruit und Zitrone, saftig','9,50 / 33,00'],['Blanc de Noir','Dollt, Südpfalz · Erdbeere und Waldhimbeere, feine Fruchtsüße','8,50 / 29,00'],['Riesling','Dr. Loosen, Mosel · Apfel, Pfirsich, Zitrus, leicht mineralisch','8,50 / 29,00']]},
+ {t:'Roséwein',s:'0,2 l / 0,75 l',items:[['Rosé „Kawentsmann“','Emil Bauer, Pfalz · Erdbeere und Grapefruit, fruchtig und frisch','7,50 / 26,00'],['Domaine de Millet','Gascogne · Kirsche und Erdbeere, ausgewogen','7,50 / 26,00'],['Whispering Angel','Côtes de Provence · Rote Beeren, florale Noten','10,50 / 48,00']]},
+ {t:'Rotwein',s:'0,2 l / 0,75 l',items:[['Primitivo IGP','De Falco, Apulien · Reife dunkle Waldfrüchte, sehr säurearm','7,50 / 26,00'],['Ursprung','Markus Schneider, Pfalz · Dunkle Beeren, feine Würze','8,50 / 29,00']]},
+ {t:'Schaumwein',s:'0,1 l / 0,75 l',items:[['Secco DOC Frizzante','Villa Sandi, Venetien · Frisches Bukett nach Tropenfrucht','5,50 / 24,00'],['Crémant de Loire Brut','Bouvet Ladubay, Loire · Frisch, Noten von Ananas','7,50 / 37,00'],['Crémant de Loire Rosé','Bouvet Ladubay, Loire · Erdbeere und Waldhimbeere','7,50 / 37,00'],['Champagner Brut Grand Cru','Fromentin Leclapart, Bouzy · Pfirsich, Apfel, feine Perlage','79,00 (Fl.)'],['Champagner Rosé','Fromentin Leclapart, Bouzy · Johannis- und Walderdbeere','75,00 (Fl.)']]}]}
+];
+const HOURS = [[1,'Montag',9.5,21],[2,'Dienstag',9.5,21],[3,'Mittwoch',9.5,21],[4,'Donnerstag',9.5,21],[5,'Freitag',9.5,24],[6,'Samstag',9.5,24],[0,'Sonntag',9.5,20]];
+function fmtH(x){const h=Math.floor(x),m=Math.round((x-h)*60);return h+':'+(m<10?'0':'')+m;}
+function openInfo(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const r=HOURS.find(x=>x[0]===d);const o=r[2],c=r[3];
+ const open=h>=o&&h<c;return {open,today:'Heute '+fmtH(o)+' – '+fmtH(c)+' Uhr',status:open?('Jetzt geöffnet · bis '+fmtH(c)+' Uhr'):(h<o?('Öffnet heute um '+fmtH(o)+' Uhr'):'Geschlossen · morgen ab 9:30 Uhr'),
+ hours:HOURS.map(x=>({day:x[1],time:fmtH(x[2])+' – '+fmtH(x[3])+' Uhr',isToday:x[0]===d}))};}
+function menuTabs(self,on,off){const cur=(self.state&&self.state.tab)||'fruehstueck';
+ return {tabs:MENU.map(t=>({label:t.label,active:t.id===cur,style:t.id===cur?on:off,pick:()=>self.setState({tab:t.id})})),
+ groups:(MENU.find(t=>t.id===cur)||MENU[0]).groups.map(g=>({t:g.t,s:g.s||'',hasS:!!g.s,items:g.items.map(i=>({n:i[0],d:i[1],p:i[2],hasD:!!i[1]}))}))};}
+
+class Component extends DCLogic {
+renderVals() {
+const o = openInfo();
+const on = 'background: #1F1A1C; color: #F7F4F1; border-left-color: #7A2343';
+const off = 'background: transparent; color: #1F1A1C';
+const m = menuTabs(this, on, off);
+return {
+status: o.status,
+today: o.today,
+dot: o.open ? '#3fbf73' : '#e05a4f',
+hours: o.hours.map(h => ({ ...h, style: 'display: flex; justify-content: space-between; gap: 16px; padding: 16px 12px; font-size: 18px; border-bottom: 1px solid #d8cfc9; ' + (h.isToday ? 'background: #EBC3CD; font-weight: 700' : '') })),
+tabs: m.tabs,
+groups: m.groups
+};
+}
+}
+
+mount(Component);
+</script>
+</body>
+</html>
