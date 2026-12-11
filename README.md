@@ -11,7 +11,11 @@ Neue Website für das Café von [KAWENTSMANN](https://kawentsmann.de/) am Spieke
 | `entwuerfe/entwurf-b/` | Entwurf B – Werkstatt & Showroom (Stil von kawentsmann.de) |
 | `entwuerfe/entwurf-c/` | Entwurf C – Tag & Abend (dunkle Abendstimmung, Tag/Abend-Umschalter) |
 | `entwuerfe/img/` | Web-optimierte Bilder, die die Entwürfe verwenden |
-| `entwuerfe/dc-runtime.js` | Kleiner Renderer für Speisekarten-Reiter, Öffnungsstatus und Umschalter |
+| `entwuerfe/dc-runtime.js` | Kleiner Renderer: lädt Speisekarte und Öffnungszeiten, Reiter, Öffnungsstatus, Umschalter |
+| `data/speisekarte.json` | Online-Speisekarte (eine Quelle für alle Seiten) |
+| `data/oeffnungszeiten.json` | Öffnungszeiten und optionaler Hinweis (z. B. Feiertage) |
+| `speisekarte/Speisekarte.pdf` | Vom Team gestaltete PDF-Speisekarte, auf die die Seiten verlinken |
+| `connector/` | Claude-Connector, über den das Team Inhalte im Chat ändert ([Einrichtung](connector/ANLEITUNG.md), [Kurzanleitung fürs Team](connector/REDAKTION.md)) |
 | `design-quellen/` | Originaldateien der Entwürfe aus Claude Design (`.dc.html`) |
 | `assets/` | Ausgangsmaterial: Logos, Speisekarte 2026 (PDF), Fotos, Illustrationen |
 
@@ -24,6 +28,10 @@ python -m http.server 8765
 ```
 
 und <http://localhost:8765/> öffnen.
+
+## Inhalte ändern
+
+Speisekarte, Öffnungszeiten, Texte, Bilder und die PDF ändert das Team über den Claude-Connector in [`connector/`](connector/ANLEITUNG.md). Von Hand geht es auch: `data/*.json` bearbeiten, committen, pushen. Die Seiten laden die Daten per `fetch`, deshalb lokal immer über den Webserver oben ansehen, nicht per Doppelklick.
 
 ## Vor dem Livegang offen
 

@@ -1,0 +1,34 @@
+{
+  // Connector für Claude: Website-Redaktion von Kawentsmanns Café & Tagesbar.
+  // Anleitung: ../connector/ANLEITUNG.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kawentsmann-redaktion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "kv_namespaces": [
+    // Nach `npx wrangler kv namespace create OAUTH_KV` die ausgegebene id hier eintragen.
+    { "binding": "OAUTH_KV", "id": "HIER_KV_ID_EINTRAGEN" }
+  ],
+  "vars": {
+    // Adresse dieses Workers (nach dem ersten Deploy anpassen).
+    "PUBLIC_URL": "https://kawentsmann-redaktion.DEIN-KONTO.workers.dev",
+    "GITHUB_OWNER": "rboerrigter",
+    "GITHUB_REPO": "kawentsmanns-cafe",
+    "GITHUB_BRANCH": "main",
+    "COMMIT_EMAIL": "redaktion@kawentsmann.invalid",
+    "SITE_URL": "https://rboerrigter.github.io/kawentsmanns-cafe/",
+    // Seiten, deren feste Texte über Claude geändert werden dürfen (Kurzname → Datei im Repo).
+    "SEITEN": {
+      "uebersicht": "index.html",
+      "entwurf-a": "entwuerfe/entwurf-a/index.html",
+      "entwurf-b": "entwuerfe/entwurf-b/index.html",
+      "entwurf-c": "entwuerfe/entwurf-c/index.html"
+    },
+    "BILDER_ORDNER": "entwuerfe/img",
+    "SPEISEKARTE_JSON": "data/speisekarte.json",
+    "OEFFNUNGSZEITEN_JSON": "data/oeffnungszeiten.json",
+    "SPEISEKARTE_PDF": "speisekarte/Speisekarte.pdf"
+  },
+  "observability": { "enabled": true }
+}

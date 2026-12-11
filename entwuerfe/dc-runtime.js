@@ -1,12 +1,80 @@
 /* Minimaler Renderer für die exportierten Claude-Design-Entwürfe.
-   Unterstützt {{platzhalter}}, <sc-for>, <sc-if> und onClick-Handler. */
+   Unterstützt {{platzhalter}}, <sc-for>, <sc-if> und onClick-Handler.
+   Speisekarte und Öffnungszeiten kommen aus /data/*.json (gepflegt über den Claude-Connector). */
 class DCLogic {
   constructor() { this.props = {}; this.state = null; }
   setState(patch) { this.state = Object.assign({}, this.state || {}, patch); dcRender(); }
   forceUpdate() { dcRender(); }
 }
 let dcInst, dcRoot, dcTpl;
+const DC_DATA = (document.currentScript && document.currentScript.dataset.daten) || '../../data/';
 const DC_WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+
+/* ---------- Daten ---------- */
+let MENU = [];
+let HOURS = [];      // [wochentag 0=So, name, von (Stunden), bis (Stunden), geschlossen]
+let HOURS_NOTE = '';
+const DC_DAYS = { Sonntag: 0, Montag: 1, Dienstag: 2, Mittwoch: 3, Donnerstag: 4, Freitag: 5, Samstag: 6 };
+const DC_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+
+function dcHours(s) { const [h, m] = String(s || '0:00').split(':').map(Number); return h + (m || 0) / 60; }
+async function dcLoadData() {
+  const get = f => fetch(DC_DATA + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+  const [karte, zeiten] = await Promise.all([get('speisekarte.json'), get('oeffnungszeiten.json')]);
+  MENU = karte.kategorien.map(k => ({
+    id: k.id, label: k.name,
+    groups: k.gruppen.map(g => ({ t: g.titel, s: g.hinweis || '', items: g.artikel.map(a => [a.name, a.beschreibung || '', a.preis || '']) }))
+  }));
+  HOURS = zeiten.tage.map(t => [DC_DAYS[t.tag], t.tag, dcHours(t.von), dcHours(t.bis), !!t.geschlossen]);
+  HOURS_NOTE = zeiten.hinweis || '';
+}
+
+function fmtH(x) { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+function dcTime(r) { return r[4] ? 'geschlossen' : fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr'; }
+function openInfo() {
+  const n = new Date(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
+  const r = HOURS.find(x => x[0] === d) || [d, '', 0, 0, true];
+  const open = !r[4] && h >= r[2] && h < r[3];
+  let status;
+  if (open) status = 'Jetzt geöffnet · bis ' + fmtH(r[3]) + ' Uhr';
+  else if (!r[4] && h < r[2]) status = 'Öffnet heute um ' + fmtH(r[2]) + ' Uhr';
+  else {
+    status = 'Heute geschlossen';
+    for (let i = 1; i <= 7; i++) {
+      const nx = HOURS.find(x => x[0] === (d + i) % 7);
+      if (nx && !nx[4]) { status = 'Geschlossen · ' + (i === 1 ? 'morgen' : nx[1]) + ' ab ' + fmtH(nx[2]) + ' Uhr'; break; }
+    }
+  }
+  if (HOURS_NOTE) status += ' · ' + HOURS_NOTE;
+  return {
+    open, status,
+    today: r[4] ? 'Heute geschlossen' : 'Heute ' + fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr',
+    hours: HOURS.map(x => ({ day: x[1], time: dcTime(x), isToday: x[0] === d }))
+  };
+}
+/* Kurzfassung für Fußzeilen: aufeinanderfolgende Tage mit gleichen Zeiten zusammenfassen. */
+function dcHoursShort() {
+  const out = [];
+  HOURS.forEach(r => {
+    const key = r[4] ? 'zu' : r[2] + '-' + r[3], last = out[out.length - 1];
+    if (last && last.key === key) last.bis = r[0]; else out.push({ key, von: r[0], bis: r[0], r });
+  });
+  return out.map(g => {
+    const tage = DC_SHORT[g.von] + (g.bis !== g.von ? ' – ' + DC_SHORT[g.bis] : '');
+    const zeit = g.r[4] ? 'geschlossen' : fmtH(g.r[2]) + ' – ' + fmtH(g.r[3]);
+    return { lang: tage + ' ' + zeit, kurz: (tage + ' ' + zeit).replace(/ – /g, '–') };
+  });
+}
+function menuTabs(self, on, off) {
+  const cur = (self.state && self.state.tab) || (MENU[0] && MENU[0].id);
+  const sel = MENU.find(t => t.id === cur) || MENU[0] || { groups: [] };
+  return {
+    tabs: MENU.map(t => ({ label: t.label, active: t.id === sel.id, style: t.id === sel.id ? on : off, pick: () => self.setState({ tab: t.id }) })),
+    groups: sel.groups.map(g => ({ t: g.t, s: g.s || '', hasS: !!g.s, items: g.items.map(i => ({ n: i[0], d: i[1], p: i[2], hasD: !!i[1] })) }))
+  };
+}
+
+/* ---------- Renderer ---------- */
 function dcGet(scope, path) {
   path = path.trim();
   if (path === 'true') return true;
@@ -51,15 +119,17 @@ function dcProc(node, scope, out) {
 function dcRender() {
   const open = Array.from(dcRoot.querySelectorAll('details')).map(d => d.open);
   const frag = document.createDocumentFragment();
-  const vals = dcInst.renderVals();
+  const vals = Object.assign({ zeitenKurz: dcHoursShort() }, dcInst.renderVals());
   dcTpl.content.childNodes.forEach(c => dcProc(c, vals, frag));
   dcRoot.replaceChildren(frag);
   dcRoot.querySelectorAll('details').forEach((d, i) => { if (open[i]) d.open = true; });
 }
-function mount(C) {
-  dcInst = new C();
+async function mount(C) {
   dcTpl = document.getElementById('dc-tpl');
   dcRoot = document.getElementById('dc-root');
+  try { await dcLoadData(); }
+  catch (e) { console.error('Speisekarte/Öffnungszeiten konnten nicht geladen werden', e); }
+  dcInst = new C();
   dcRender();
   if (location.hash.length > 1) {
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));

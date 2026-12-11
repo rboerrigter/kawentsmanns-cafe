@@ -1,0 +1,946 @@
+{
+  "hinweis": "Diese Datei ist die Speisekarte der Website. Sie wird über den Claude-Connector bearbeitet.",
+  "kategorien": [
+    {
+      "id": "fruehstueck",
+      "name": "Frühstück",
+      "gruppen": [
+        {
+          "id": "gruppe-zum-fruehstueck",
+          "titel": "Zum Frühstück",
+          "hinweis": "Bis 17:00 Uhr",
+          "artikel": [
+            {
+              "id": "brotkorb",
+              "name": "Brotkorb",
+              "beschreibung": "Drei Scheiben Brot mit Butter, Margarine oder Kräuterbutter",
+              "preis": "4,50"
+            },
+            {
+              "id": "bircher-muesli",
+              "name": "Bircher Müsli",
+              "beschreibung": "Haferflocken, Apfel, Hafermilch, Nüsse und Honig, serviert im Weckglas",
+              "preis": "4,90"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-ergaenze-dein-fruehstueck",
+          "titel": "Ergänze dein Frühstück",
+          "hinweis": "(V) = vegetarisch",
+          "artikel": [
+            {
+              "id": "frischkaese-v",
+              "name": "Frischkäse (V)",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "gouda-v",
+              "name": "Gouda (V)",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "brie-v",
+              "name": "Brie (V)",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "tomaten-paprika-hirtenkaese-aufstrich-v",
+              "name": "Tomaten-Paprika-Hirtenkäse-Aufstrich (V)",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "curry-dattel-aufstrich-v",
+              "name": "Curry-Dattel-Aufstrich (V)",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "avocado-creme-v",
+              "name": "Avocado-Creme (V)",
+              "beschreibung": "",
+              "preis": "2,50"
+            },
+            {
+              "id": "italienische-salami",
+              "name": "Italienische Salami",
+              "beschreibung": "",
+              "preis": "3,00"
+            },
+            {
+              "id": "serrano-schinken",
+              "name": "Serrano-Schinken",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "pulled-lachs",
+              "name": "Pulled Lachs",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "fruchtaufstrich-v",
+              "name": "Fruchtaufstrich (V)",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "nutella",
+              "name": "Nutella",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "ein-gekochtes-ei-v",
+              "name": "Ein gekochtes Ei (V)",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "zwei-spiegeleier-v",
+              "name": "Zwei Spiegeleier (V)",
+              "beschreibung": "",
+              "preis": "3,90"
+            },
+            {
+              "id": "ruehrei-aus-drei-eiern-v",
+              "name": "Rührei aus drei Eiern (V)",
+              "beschreibung": "",
+              "preis": "4,90"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herzhaft",
+      "name": "Stullen & Sandwiches",
+      "gruppen": [
+        {
+          "id": "gruppe-stullen",
+          "titel": "Stullen",
+          "hinweis": "Bis 17:00 Uhr",
+          "artikel": [
+            {
+              "id": "strammer-max",
+              "name": "Strammer-Max",
+              "beschreibung": "Mit Butter, Serrano-Schinken und zwei Spiegeleiern",
+              "preis": "10,90"
+            },
+            {
+              "id": "brie-dattel-stulle",
+              "name": "Brie-Dattel-Stulle",
+              "beschreibung": "Mit Curry-Dattel-Aufstrich, Brie, Walnüssen, Rucola und Honig",
+              "preis": "10,90"
+            },
+            {
+              "id": "avocado-tomate-stulle-v",
+              "name": "Avocado-Tomate-Stulle (V)",
+              "beschreibung": "Mit gesmashter Avocado, frischer Zitrone, Meersalz, Pfeffer und marinierten Tomatenwürfeln",
+              "preis": "11,90"
+            },
+            {
+              "id": "extra-burrata",
+              "name": "+ Burrata",
+              "beschreibung": "",
+              "preis": "3,20"
+            },
+            {
+              "id": "extra-serrano-schinken",
+              "name": "+ Serrano-Schinken",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "extra-gekochtes-ei",
+              "name": "+ gekochtes Ei",
+              "beschreibung": "",
+              "preis": "1,50"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-sandwiches",
+          "titel": "Sandwiches",
+          "hinweis": "Bis 17:00 Uhr · auf geröstetem Sauerteigbrot mit Komponenten der Fischbrathalle, dazu ein kleiner Tagessalat",
+          "artikel": [
+            {
+              "id": "kaese-max",
+              "name": "Käse-Max",
+              "beschreibung": "Mit geschmolzenem Gouda, Butter und hausgemachtem Dip",
+              "preis": "7,90"
+            },
+            {
+              "id": "kaese-schinken-max",
+              "name": "Käse-Schinken-Max",
+              "beschreibung": "Mit Gouda, Serrano-Schinken, Butter, eingelegten Rotweinzwiebeln und hausgemachtem Dip",
+              "preis": "9,90"
+            },
+            {
+              "id": "pulled-lachs-sandwich",
+              "name": "Pulled Lachs-Sandwich",
+              "beschreibung": "Mit heiß geräuchertem Lachs, Honig-Senf-Marinade, Rotweinzwiebeln und frischem Salat",
+              "preis": "12,90"
+            },
+            {
+              "id": "tomate-paprika-hirtenkaese-sandwich",
+              "name": "Tomate-Paprika-Hirtenkäse-Sandwich",
+              "beschreibung": "Mit Tomaten-Paprika-Hirtenkäse-Paste, Rotweinzwiebeln und frischem Salat",
+              "preis": "10,90"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-wechselndes-tagesgericht",
+          "titel": "Wechselndes Tagesgericht",
+          "hinweis": "Bis 17:00 Uhr · nur solange der Vorrat reicht",
+          "artikel": [
+            {
+              "id": "taeglich-wechselnd",
+              "name": "Täglich wechselnd",
+              "beschreibung": "Frag unser Team, was es heute gibt",
+              "preis": ""
+            }
+          ]
+        },
+        {
+          "id": "gruppe-zum-teilen",
+          "titel": "Zum Teilen",
+          "hinweis": "Ab 15:00 Uhr",
+          "artikel": [
+            {
+              "id": "kawentsbrett-mit-kaeseauswahl",
+              "name": "Kawentsbrett mit Käseauswahl",
+              "beschreibung": "Brotkorb mit Kräuterbutter, Oliven, Gewürzgurken und Dattel-Curry-Dip",
+              "preis": "17,50"
+            },
+            {
+              "id": "kawentsbrett-mit-kaese-und-wurstauswahl",
+              "name": "Kawentsbrett mit Käse- und Wurstauswahl",
+              "beschreibung": "Brotkorb mit Kräuterbutter, Oliven, Gewürzgurken und Dattel-Curry-Dip",
+              "preis": "17,50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suess",
+      "name": "Kuchen & Waffeln",
+      "gruppen": [
+        {
+          "id": "gruppe-kuchen-suesses",
+          "titel": "Kuchen & Süßes",
+          "hinweis": "Wechselnde Auswahl in der Kuchenvitrine: Croissants, Zimtschnecken, Obstkuchen und New York Cheesecake. Tipp: Zimtschnecken und Kastenkuchen des Tages sind vegan.",
+          "artikel": [
+            {
+              "id": "extra-kugel-eis",
+              "name": "+ Kugel Eis",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "extra-portion-sahne",
+              "name": "+ Portion Sahne",
+              "beschreibung": "",
+              "preis": "0,50"
+            },
+            {
+              "id": "extra-karamellsosse",
+              "name": "+ Karamellsoße",
+              "beschreibung": "",
+              "preis": "0,50"
+            },
+            {
+              "id": "extra-fruchtaufstrich",
+              "name": "+ Fruchtaufstrich",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "extra-erdbeer-oder-himbeerpueree",
+              "name": "+ Erdbeer- oder Himbeerpüree",
+              "beschreibung": "",
+              "preis": "0,50"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-waffeln",
+          "titel": "Waffeln",
+          "hinweis": "Bis 17:00 Uhr",
+          "artikel": [
+            {
+              "id": "frische-waffeln-mit-puderzucker",
+              "name": "Frische Waffeln mit Puderzucker",
+              "beschreibung": "",
+              "preis": "4,50"
+            },
+            {
+              "id": "extra-sahne",
+              "name": "+ Sahne",
+              "beschreibung": "",
+              "preis": "0,50"
+            },
+            {
+              "id": "extra-kugel-eis-2",
+              "name": "+ Kugel Eis",
+              "beschreibung": "",
+              "preis": "2,00"
+            },
+            {
+              "id": "extra-heisse-kirschen",
+              "name": "+ Heiße Kirschen",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "extra-nutella",
+              "name": "+ Nutella",
+              "beschreibung": "",
+              "preis": "1,50"
+            },
+            {
+              "id": "extra-karamellsosse-2",
+              "name": "+ Karamellsoße",
+              "beschreibung": "",
+              "preis": "0,50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaffee",
+      "name": "Kaffee & Tee",
+      "gruppen": [
+        {
+          "id": "gruppe-kaffee-co",
+          "titel": "Kaffee & Co.",
+          "hinweis": "Alle Kaffeespezialitäten auch entkoffeiniert · Haferdrink (+0,20) oder laktosefreie Milch",
+          "artikel": [
+            {
+              "id": "espresso",
+              "name": "Espresso",
+              "beschreibung": "",
+              "preis": "2,70"
+            },
+            {
+              "id": "doppelter-espresso",
+              "name": "Doppelter Espresso",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "espresso-macchiato",
+              "name": "Espresso Macchiato",
+              "beschreibung": "",
+              "preis": "2,90"
+            },
+            {
+              "id": "americano",
+              "name": "Americano",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "caf-cr-me",
+              "name": "Café Crème",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "cortado",
+              "name": "Cortado",
+              "beschreibung": "",
+              "preis": "3,80"
+            },
+            {
+              "id": "cappuccino",
+              "name": "Cappuccino",
+              "beschreibung": "",
+              "preis": "3,90"
+            },
+            {
+              "id": "milchkaffee",
+              "name": "Milchkaffee",
+              "beschreibung": "",
+              "preis": "4,70"
+            },
+            {
+              "id": "latte-macchiato",
+              "name": "Latte Macchiato",
+              "beschreibung": "",
+              "preis": "4,90"
+            },
+            {
+              "id": "flat-white",
+              "name": "Flat White",
+              "beschreibung": "",
+              "preis": "4,50"
+            },
+            {
+              "id": "heisse-schokolade",
+              "name": "Heiße Schokolade",
+              "beschreibung": "+ Sahne oder Marshmallows 0,50",
+              "preis": "4,20"
+            },
+            {
+              "id": "chai-latte",
+              "name": "Chai Latte",
+              "beschreibung": "",
+              "preis": "5,00"
+            },
+            {
+              "id": "matcha-latte",
+              "name": "Matcha Latte",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "choc-moc",
+              "name": "Choc Moc",
+              "beschreibung": "",
+              "preis": "5,50"
+            },
+            {
+              "id": "affogato",
+              "name": "Affogato",
+              "beschreibung": "Espresso · Vanilleeis",
+              "preis": "4,50"
+            },
+            {
+              "id": "extra-vanille-haselnuss-oder-karamellsirup",
+              "name": "+ Vanille-, Haselnuss- oder Karamellsirup",
+              "beschreibung": "",
+              "preis": "0,70"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-iced-kaffee-co",
+          "titel": "Iced Kaffee & Co.",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "iced-americano",
+              "name": "Iced Americano",
+              "beschreibung": "",
+              "preis": "3,40"
+            },
+            {
+              "id": "iced-latte",
+              "name": "Iced Latte",
+              "beschreibung": "+ doppelter Shot 1,00",
+              "preis": "4,70"
+            },
+            {
+              "id": "iced-matcha-latte",
+              "name": "Iced Matcha Latte",
+              "beschreibung": "+ Erdbeer- oder Mangopüree 0,60",
+              "preis": "5,90"
+            },
+            {
+              "id": "iced-chai-latte",
+              "name": "Iced Chai Latte",
+              "beschreibung": "",
+              "preis": "5,00"
+            },
+            {
+              "id": "iced-solero",
+              "name": "Iced Solero",
+              "beschreibung": "Maracujasaft, Hafermilch",
+              "preis": "4,70"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-tee",
+          "titel": "Tee",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "earl-grey",
+              "name": "Earl Grey",
+              "beschreibung": "Schwarztee",
+              "preis": "3,90"
+            },
+            {
+              "id": "japan-sencha",
+              "name": "Japan Sencha",
+              "beschreibung": "Grüntee",
+              "preis": "3,90"
+            },
+            {
+              "id": "gourmet-kraeuter",
+              "name": "Gourmet-Kräuter",
+              "beschreibung": "Kräutertee",
+              "preis": "3,90"
+            },
+            {
+              "id": "fruechteparadies",
+              "name": "Früchteparadies",
+              "beschreibung": "Früchtetee",
+              "preis": "3,90"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-frisch-aufgebrueht",
+          "titel": "Frisch aufgebrüht",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "frischer-minztee",
+              "name": "Frischer Minztee",
+              "beschreibung": "",
+              "preis": "4,10"
+            },
+            {
+              "id": "frischer-ingwertee",
+              "name": "Frischer Ingwertee",
+              "beschreibung": "",
+              "preis": "4,10"
+            },
+            {
+              "id": "heisse-zitrone-mit-ingwer",
+              "name": "Heiße Zitrone mit Ingwer",
+              "beschreibung": "Mit Bio-Ingwershot, frischer Zitrone und Ingwer",
+              "preis": "4,20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalt",
+      "name": "Limo, Saft & Bier",
+      "gruppen": [
+        {
+          "id": "gruppe-hausgemachtes",
+          "titel": "Hausgemachtes",
+          "hinweis": "Schorlen & Limos · 0,5 l",
+          "artikel": [
+            {
+              "id": "apfel-holunder-minz-schorle",
+              "name": "Apfel-Holunder-Minz-Schorle",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "mango-maracuja-schorle",
+              "name": "Mango-Maracuja-Schorle",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "holunder-gurken-schorle",
+              "name": "Holunder-Gurken-Schorle",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "heidelbeer-lavendel-zitronenlimo",
+              "name": "Heidelbeer-Lavendel-Zitronenlimo",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "basilikum-zitronenlimo",
+              "name": "Basilikum-Zitronenlimo",
+              "beschreibung": "",
+              "preis": "5,90"
+            },
+            {
+              "id": "mango-ingwer-zitronenlimo",
+              "name": "Mango-Ingwer-Zitronenlimo",
+              "beschreibung": "",
+              "preis": "5,90"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-kaltgetraenke",
+          "titel": "Kaltgetränke",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "viva-con-agua-laut-leise",
+              "name": "Viva con Agua (laut/leise)",
+              "beschreibung": "0,33 l / 0,75 l",
+              "preis": "3,20 / 5,90"
+            },
+            {
+              "id": "bio-ingwershot",
+              "name": "Bio-Ingwershot",
+              "beschreibung": "5 cl",
+              "preis": "2,90"
+            },
+            {
+              "id": "saefte",
+              "name": "Säfte",
+              "beschreibung": "Apfel, Mango, Maracuja, Rhabarber · 0,2 l",
+              "preis": "3,50"
+            },
+            {
+              "id": "saftschorle",
+              "name": "Saftschorle",
+              "beschreibung": "0,4 l",
+              "preis": "4,50"
+            },
+            {
+              "id": "frisch-gepresster-o-saft",
+              "name": "Frisch gepresster O-Saft",
+              "beschreibung": "0,2 l",
+              "preis": "4,90"
+            },
+            {
+              "id": "coca-cola-cola-zero",
+              "name": "Coca-Cola / Cola Zero",
+              "beschreibung": "0,2 l",
+              "preis": "3,30"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-bier",
+          "titel": "Bier",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "bitburger-pils-vom-fass",
+              "name": "Bitburger Pils vom Fass",
+              "beschreibung": "0,2 l / 0,4 l",
+              "preis": "3,00 / 5,00"
+            },
+            {
+              "id": "benediktiner-hell-vom-fass",
+              "name": "Benediktiner Hell vom Fass",
+              "beschreibung": "0,3 l / 0,5 l",
+              "preis": "3,50 / 5,50"
+            },
+            {
+              "id": "benediktiner-hell-alkoholfrei",
+              "name": "Benediktiner Hell alkoholfrei",
+              "beschreibung": "0,33 l",
+              "preis": "4,20"
+            },
+            {
+              "id": "benediktiner-weissbier",
+              "name": "Benediktiner Weißbier",
+              "beschreibung": "0,5 l",
+              "preis": "5,90"
+            },
+            {
+              "id": "benediktiner-weissbier-alkoholfrei",
+              "name": "Benediktiner Weißbier alkoholfrei",
+              "beschreibung": "0,5 l",
+              "preis": "5,90"
+            },
+            {
+              "id": "bitburger-pils-alkoholfrei",
+              "name": "Bitburger Pils alkoholfrei",
+              "beschreibung": "0,33 l",
+              "preis": "4,00"
+            },
+            {
+              "id": "bitburger-radler-alkoholfrei",
+              "name": "Bitburger Radler alkoholfrei",
+              "beschreibung": "0,33 l",
+              "preis": "4,00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Spritz & Cocktails",
+      "gruppen": [
+        {
+          "id": "gruppe-aperitifs-drinks",
+          "titel": "Aperitifs & Drinks",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "aperol-spritz",
+              "name": "Aperol Spritz",
+              "beschreibung": "Aperol, Prosecco, Soda",
+              "preis": "8,50"
+            },
+            {
+              "id": "kawentsmann-s-spritz",
+              "name": "Kawentsmann’s Spritz",
+              "beschreibung": "Gin, Prosecco, Heidelbeere, Lavendel, frische Gurke, Soda",
+              "preis": "9,00"
+            },
+            {
+              "id": "pornstar-spritz",
+              "name": "Pornstar Spritz",
+              "beschreibung": "Passoã, Prosecco, Maracujasaft, Vanille",
+              "preis": "9,50"
+            },
+            {
+              "id": "sarti-spritz",
+              "name": "Sarti Spritz",
+              "beschreibung": "Sarti Rosa, Prosecco, Soda",
+              "preis": "8,50"
+            },
+            {
+              "id": "lillet-wild-berry",
+              "name": "Lillet Wild Berry",
+              "beschreibung": "Lillet Blanc, Wild Berry, frische Beeren",
+              "preis": "8,50"
+            },
+            {
+              "id": "limoncello-spritz",
+              "name": "Limoncello Spritz",
+              "beschreibung": "Limoncello, Prosecco, Soda",
+              "preis": "8,50"
+            },
+            {
+              "id": "sekt-mate-maracuja",
+              "name": "Sekt Mate / Maracuja",
+              "beschreibung": "Sekt, Mate- oder Maracujasaft",
+              "preis": "8,00"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-cocktails-longdrinks",
+          "titel": "Cocktails & Longdrinks",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "espresso-martini",
+              "name": "Espresso Martini",
+              "beschreibung": "Vodka, Kaffeelikör, Espresso · + Kugel Vanilleeis 2,00",
+              "preis": "9,00"
+            },
+            {
+              "id": "pornstar-martini",
+              "name": "Pornstar Martini",
+              "beschreibung": "Vanillevodka, Passionsfrucht, Limette, Prosecco",
+              "preis": "10,00"
+            },
+            {
+              "id": "moscow-mule",
+              "name": "Moscow Mule",
+              "beschreibung": "Vodka, Ginger Beer, Ingwer, Limette, frische Gurke",
+              "preis": "9,00"
+            },
+            {
+              "id": "gin-tonic",
+              "name": "Gin Tonic",
+              "beschreibung": "Malfy Gin, Tonic Water",
+              "preis": "8,50"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-alkoholfreie-drinks",
+          "titel": "Alkoholfreie Drinks",
+          "hinweis": "",
+          "artikel": [
+            {
+              "id": "arancia-spritz",
+              "name": "Arancia Spritz",
+              "beschreibung": "Orangenaperitif, Prosecco 0,0 %, Soda",
+              "preis": "8,50"
+            },
+            {
+              "id": "kawentsmann-s-spritz-alkoholfrei",
+              "name": "Kawentsmann’s Spritz alkoholfrei",
+              "beschreibung": "Alkoholfreier Gin, Prosecco 0,0 %, Heidelbeere, Lavendel, Gurke, Soda",
+              "preis": "9,00"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-spirituosen",
+          "titel": "Spirituosen",
+          "hinweis": "2 cl",
+          "artikel": [
+            {
+              "id": "sasse-lagerkorn",
+              "name": "Sasse Lagerkorn",
+              "beschreibung": "",
+              "preis": "4,00"
+            },
+            {
+              "id": "sasse-kakao-nuss",
+              "name": "Sasse Kakao-Nuss",
+              "beschreibung": "",
+              "preis": "4,00"
+            },
+            {
+              "id": "limoncello-asino-nero",
+              "name": "Limoncello Asino Nero",
+              "beschreibung": "Aus sardinischen Zitronen, handgemacht in Münster",
+              "preis": "4,00"
+            },
+            {
+              "id": "ingwer-likoer",
+              "name": "Ingwer-Likör",
+              "beschreibung": "",
+              "preis": "3,00"
+            },
+            {
+              "id": "frangelico",
+              "name": "Frangelico",
+              "beschreibung": "",
+              "preis": "3,50"
+            },
+            {
+              "id": "sambuca",
+              "name": "Sambuca",
+              "beschreibung": "",
+              "preis": "4,00"
+            },
+            {
+              "id": "tequila",
+              "name": "Tequila",
+              "beschreibung": "",
+              "preis": "4,00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wein",
+      "name": "Wein & Schaumwein",
+      "gruppen": [
+        {
+          "id": "gruppe-weisswein",
+          "titel": "Weißwein",
+          "hinweis": "0,2 l / 0,75 l",
+          "artikel": [
+            {
+              "id": "grauburgunder-kawentsmann",
+              "name": "Grauburgunder „Kawentsmann“",
+              "beschreibung": "Emil Bauer, Pfalz · Apfel und reife Birne, gehaltvoll und säurearm",
+              "preis": "7,50 / 26,00"
+            },
+            {
+              "id": "weisser-burgunder-edition-filet-a",
+              "name": "Weißer Burgunder „Edition Filet A“",
+              "beschreibung": "Uli Metzger, Pfalz · Gelbe Früchte, elegant, milde Säure",
+              "preis": "8,50 / 29,00"
+            },
+            {
+              "id": "sauvignon-blanc-spiessling",
+              "name": "Sauvignon Blanc „Spiessling“",
+              "beschreibung": "Spiess, Pfalz · Stachelbeere und reife Tropenfrüchte",
+              "preis": "8,50 / 29,00"
+            },
+            {
+              "id": "lugana-san-benedetto",
+              "name": "Lugana „San Benedetto“",
+              "beschreibung": "Zenato, Venetien · Grapefruit und Zitrone, saftig",
+              "preis": "9,50 / 33,00"
+            },
+            {
+              "id": "blanc-de-noir",
+              "name": "Blanc de Noir",
+              "beschreibung": "Dollt, Südpfalz · Erdbeere und Waldhimbeere, feine Fruchtsüße",
+              "preis": "8,50 / 29,00"
+            },
+            {
+              "id": "riesling",
+              "name": "Riesling",
+              "beschreibung": "Dr. Loosen, Mosel · Apfel, Pfirsich, Zitrus, leicht mineralisch",
+              "preis": "8,50 / 29,00"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-ros-wein",
+          "titel": "Roséwein",
+          "hinweis": "0,2 l / 0,75 l",
+          "artikel": [
+            {
+              "id": "ros-kawentsmann",
+              "name": "Rosé „Kawentsmann“",
+              "beschreibung": "Emil Bauer, Pfalz · Erdbeere und Grapefruit, fruchtig und frisch",
+              "preis": "7,50 / 26,00"
+            },
+            {
+              "id": "domaine-de-millet",
+              "name": "Domaine de Millet",
+              "beschreibung": "Gascogne · Kirsche und Erdbeere, ausgewogen",
+              "preis": "7,50 / 26,00"
+            },
+            {
+              "id": "whispering-angel",
+              "name": "Whispering Angel",
+              "beschreibung": "Côtes de Provence · Rote Beeren, florale Noten",
+              "preis": "10,50 / 48,00"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-rotwein",
+          "titel": "Rotwein",
+          "hinweis": "0,2 l / 0,75 l",
+          "artikel": [
+            {
+              "id": "primitivo-igp",
+              "name": "Primitivo IGP",
+              "beschreibung": "De Falco, Apulien · Reife dunkle Waldfrüchte, sehr säurearm",
+              "preis": "7,50 / 26,00"
+            },
+            {
+              "id": "ursprung",
+              "name": "Ursprung",
+              "beschreibung": "Markus Schneider, Pfalz · Dunkle Beeren, feine Würze",
+              "preis": "8,50 / 29,00"
+            }
+          ]
+        },
+        {
+          "id": "gruppe-schaumwein",
+          "titel": "Schaumwein",
+          "hinweis": "0,1 l / 0,75 l",
+          "artikel": [
+            {
+              "id": "secco-doc-frizzante",
+              "name": "Secco DOC Frizzante",
+              "beschreibung": "Villa Sandi, Venetien · Frisches Bukett nach Tropenfrucht",
+              "preis": "5,50 / 24,00"
+            },
+            {
+              "id": "cr-mant-de-loire-brut",
+              "name": "Crémant de Loire Brut",
+              "beschreibung": "Bouvet Ladubay, Loire · Frisch, Noten von Ananas",
+              "preis": "7,50 / 37,00"
+            },
+            {
+              "id": "cr-mant-de-loire-ros",
+              "name": "Crémant de Loire Rosé",
+              "beschreibung": "Bouvet Ladubay, Loire · Erdbeere und Waldhimbeere",
+              "preis": "7,50 / 37,00"
+            },
+            {
+              "id": "champagner-brut-grand-cru",
+              "name": "Champagner Brut Grand Cru",
+              "beschreibung": "Fromentin Leclapart, Bouzy · Pfirsich, Apfel, feine Perlage",
+              "preis": "79,00 (Fl.)"
+            },
+            {
+              "id": "champagner-ros",
+              "name": "Champagner Rosé",
+              "beschreibung": "Fromentin Leclapart, Bouzy · Johannis- und Walderdbeere",
+              "preis": "75,00 (Fl.)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
