@@ -127,10 +127,10 @@ try {
   ok(r.err, 'HTML im neuen Text wird abgelehnt', r.text);
 
   r = await call('bilder_auflisten');
-  ok(r.text.includes('innenraum.jpg') && r.text.includes('entwurf-a'), 'Bilder mit Verwendung auflisten', r.text.slice(0, 300));
+  ok(r.text.includes('cafe-gastraum.jpg') && r.text.includes('entwurf-a'), 'Bilder mit Verwendung auflisten', r.text.slice(0, 300));
   r = await call('upload_link_erstellen', { ziel: 'gibtsnicht.jpg' });
   ok(r.err, 'Upload-Link für unbekanntes Bild wird abgelehnt', r.text);
-  r = await call('upload_link_erstellen', { ziel: 'innenraum.jpg' });
+  r = await call('upload_link_erstellen', { ziel: 'cafe-gastraum.jpg' });
   const link = r.text.match(/https?:\/\/\S+\/hochladen\/\w+/)?.[0];
   ok(!!link, 'Upload-Link erstellt', r.text);
   const form = await fetch(link);
@@ -140,8 +140,8 @@ try {
   ok(up.status === 400 && (await up.text()).includes('kein JPG'), 'Upload: falscher Dateityp wird abgelehnt');
   up = await send(fs.readFileSync(path.join(website, 'entwuerfe/img/logo-weiss.png')), 'neu.png', 'image/png');
   const upText = await up.text();
-  ok(up.status === 200 && upText.includes('Erledigt'), 'Upload: PNG ersetzt innenraum.jpg', upText.slice(0, 400));
-  ok(mock.has('entwuerfe/img/innenraum.png') && !mock.has('entwuerfe/img/innenraum.jpg') && mock.read('entwuerfe/entwurf-a/index.html').toString().includes('img/innenraum.png') && !mock.read('entwuerfe/entwurf-a/index.html').toString().includes('img/innenraum.jpg'), 'Formatwechsel: neue Datei, Verweise angepasst, alte gelöscht');
+  ok(up.status === 200 && upText.includes('Erledigt'), 'Upload: PNG ersetzt cafe-gastraum.jpg', upText.slice(0, 400));
+  ok(mock.has('entwuerfe/img/cafe-gastraum.png') && !mock.has('entwuerfe/img/cafe-gastraum.jpg') && mock.read('entwuerfe/entwurf-a/index.html').toString().includes('img/cafe-gastraum.png') && !mock.read('entwuerfe/entwurf-a/index.html').toString().includes('img/cafe-gastraum.jpg'), 'Formatwechsel: neue Datei, Verweise angepasst, alte gelöscht');
   up = await fetch(link);
   ok(up.status === 410, 'Upload-Link ist nur einmal nutzbar');
 

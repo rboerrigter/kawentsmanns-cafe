@@ -2,3 +2,6 @@ Thumbs.db
 .DS_Store
 desktop.ini
 .claude/
+
+# Original-Fotos (zu groß fürs Repo; Webversionen liegen in entwuerfe/img/)
+assets/img/neu/

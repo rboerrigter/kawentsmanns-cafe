@@ -70,10 +70,10 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 </div>
 <div style="flex: 1 1 480px; min-width: 0; position: relative">
 <sc-if value="{{isTag}}" hint-placeholder-val="{{true}}">
-<img src="../img/ambiente-sitzecke.jpg" alt="Helle Sitzecke mit rosa Stühlen und Blumen" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 300px 300px 28px 28px; display: block">
+<img src="../img/cafe-fensterecke.jpg" alt="Helle Fensterecke mit runden Tischen" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 300px 300px 28px 28px; display: block">
 </sc-if>
 <sc-if value="{{isAbend}}" hint-placeholder-val="{{false}}">
-<img src="../img/wein-bar.jpg" alt="Weingläser im Kerzenlicht an der Bar" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 300px 300px 28px 28px; display: block">
+<img src="../img/cafe-glaeser.jpg" alt="Weingläser mit Kawentsmann-Gravur im Abendlicht" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 300px 300px 28px 28px; display: block; object-position: 40% 50%">
 </sc-if>
 <div style="position: absolute; left: -18px; bottom: 34px; background: #FDD383; color: #2A1420; border-radius: 22px; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 16px 40px rgba(0,0,0,0.35)">
 <span class="eyebrow" style="font-size: 11px">{{today}}</span>
@@ -122,7 +122,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <!-- Terrasse -->
 <section style="background: #F5B0CF; color: #2A1420">
 <div style="max-width: 1320px; margin: 0 auto; padding: 100px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div data-picture-slot style="flex: 1 1 520px; aspect-ratio: 3 / 2; border-radius: 28px; background: #f9cfe1; color: #6b2a48; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">Neues Foto: Terrasse an der Aa</div>
+<img src="../img/cafe-terrasse.jpg" alt="Terrasse mit Sonnenschirmen und Stehtischen" style="flex: 1 1 520px; aspect-ratio: 3 / 2; border-radius: 28px; min-width: 0; object-fit: cover; display: block">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span class="eyebrow" style="color: #6b2a48">Draußen sitzen</span>
 <h2 style="margin: 0; font-family: 'Poiret One', sans-serif; font-weight: 400; font-size: clamp(46px, 5vw, 72px); line-height: 1">Zwei Terrassen an der Aa</h2>
@@ -147,7 +147,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 </div>
 <div style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <img src="../img/etikett.jpg" alt="Etikett Grauburgunder Kawentsmann" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; display: block">
-<img src="../img/wein-anstossen.jpg" alt="Freunde stoßen mit Weißwein an" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; display: block; margin-top: 48px">
+<img src="../img/cafe-weinregal.jpg" alt="Kawentsmann-Weine in der beleuchteten Nische" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; display: block; margin-top: 48px; object-position: 62% 50%">
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
@@ -225,7 +225,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #dcc4d0">Küche: Frühstück, Stullen, Sandwiches &amp; Waffeln bis 17 Uhr · Kawentsbrett ab 15 Uhr</p>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 26px; background: #4a2539; color: #F5B0CF; display: flex; align-items: center; justify-content: center; font-weight: 700">Karte: Spiekerhof 15–17</div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Spiekerhof+15-17%2C+48143+M%C3%BCnster" target="_blank" rel="noopener" title="Route zum Spiekerhof 15–17 planen" style="aspect-ratio: 16 / 10; border-radius: 26px; width: 100%; display: block; overflow: hidden; position: relative"><img src="../img/cafe-eingang.jpg" alt="Eingang mit Kawentsmann-Logo an der Backsteinwand" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 16px; bottom: 16px; background: rgba(255,255,255,.92); color: #1F1A1C; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700">Route planen ↗</span></a>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; font-size: 16px; line-height: 1.6">
 <p style="margin: 0"><span class="eyebrow" style="color: #F5B0CF; font-size: 11px">Adresse</span><br>Spiekerhof 15–17<br>48143 Münster</p>
 <p style="margin: 0"><span class="eyebrow" style="color: #F5B0CF; font-size: 11px">Kontakt</span><br><a href="tel:+4925196280270">0251 96280270</a><br><a href="mailto:gastro@kawentsmann.de">gastro@kawentsmann.de</a></p>
