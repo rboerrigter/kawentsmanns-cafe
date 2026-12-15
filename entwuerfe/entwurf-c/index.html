@@ -22,6 +22,11 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 
 <div style="font-family: Urbanist, sans-serif; color: #F6E9EF; background: #2A1420; overflow: hidden">
 
+<!-- Aktuelle Meldung (zeitgesteuert) -->
+<sc-for list="{{meldungen}}" as="n" hint-placeholder-count="1">
+<aside aria-label="Aktueller Hinweis" style="background: #FDD383; color: #2A1420"><p style="max-width: 1320px; margin: 0 auto; padding: 12px 32px; font-size: 15px; line-height: 1.5; text-align: center; text-wrap: balance"><strong>{{n.titel}}</strong> · {{n.text}}</p></aside>
+</sc-for>
+
 <!-- Header -->
 <header style="max-width: 1320px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px">
 <a href="#top" aria-label="Startseite"><img src="../img/logo-gelb.png" alt="Kawentsmanns Café &amp; Tagesbar" style="height: 50px; width: auto; display: block"></a>
@@ -127,7 +132,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <span class="eyebrow" style="color: #6b2a48">Draußen sitzen</span>
 <h2 style="margin: 0; font-family: 'Poiret One', sans-serif; font-weight: 400; font-size: clamp(46px, 5vw, 72px); line-height: 1">Zwei Terrassen an der Aa</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.7">Sobald die Sonne rauskommt, ziehen wir nach draußen: zwei Terrassen am Wasser, mitten in der Altstadt, mit Blick Richtung Dom. Der beste Platz für den ersten Cappuccino am Samstagmorgen – oder den Aperol Spritz nach Feierabend.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 700">Reservieren musst du nicht – und kannst du auch nicht. Komm einfach vorbei.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 700">Reservieren musst Du nicht – und kannst Du auch nicht. Komm einfach vorbei.</p>
 </div>
 </div>
 </section>
@@ -179,7 +184,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <span class="eyebrow" style="color: #843355">Kawentsmann · seit 2016</span>
 <h2 style="margin: 0; font-family: 'Poiret One', sans-serif; font-weight: 400; font-size: clamp(46px, 5vw, 76px); line-height: 1">Du sitzt in<br>unserer Werkstatt.</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.7">Hinter dem Café steht eine Tischlerei und Schlosserei aus dem Münsterland. Tische, Bänke, Theke und Fensternischen haben wir selbst geplant und gebaut – aus Eiche und Stahl, in unseren Werkstätten in Nottuln.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.7">Am Accessoire-Regal findest du außerdem unsere eigene Röstung zum Mitnehmen, Wohnaccessoires, Münster-Häuschen und T-Shirts. Und wenn dir dein Tisch gefällt: Den gibt’s auch für zuhause.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.7">Am Accessoire-Regal findest Du außerdem unsere eigene Röstung zum Mitnehmen, Wohnaccessoires, Münster-Häuschen und T-Shirts. Und wenn Dir Dein Tisch gefällt: Den gibt’s auch für zuhause.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="pill" href="https://kawentsmann.de/" style="background: #843355; color: #ffffff">Zum Onlineshop</a><a class="pill" href="https://kawentsmann.de/pages/team" style="border: 1px solid #843355; color: #843355">Das Team</a></div>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
@@ -222,6 +227,14 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <div style="{{h.style}}"><span>{{h.day}}</span><span>{{h.time}}</span></div>
 </sc-for>
 </div>
+<sc-if value="{{hatSonder}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<span class="eyebrow" style="color: #F5B0CF; padding-bottom: 6px">Rund um Weihnachten &amp; Neujahr</span>
+<sc-for list="{{sonder}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 11px 16px; font-size: 16px; line-height: 1.45; border-bottom: 1px solid #573047"><span style="flex: 1 1 200px; min-width: 0"><strong>{{s.tag}}</strong> · {{s.name}}<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><br><span style="font-size: 14px; color: #dcc4d0">{{s.note}}</span></sc-if></span><span style="font-weight: 700; white-space: nowrap">{{s.time}}</span></div>
+</sc-for>
+</div>
+</sc-if>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #dcc4d0">Küche: Frühstück, Stullen, Sandwiches &amp; Waffeln bis 17 Uhr · Kawentsbrett ab 15 Uhr</p>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
@@ -230,7 +243,7 @@ a{color:#FDD383}a:hover{color:#F5B0CF}
 <p style="margin: 0"><span class="eyebrow" style="color: #F5B0CF; font-size: 11px">Adresse</span><br>Spiekerhof 15–17<br>48143 Münster</p>
 <p style="margin: 0"><span class="eyebrow" style="color: #F5B0CF; font-size: 11px">Kontakt</span><br><a href="tel:+4925196280270">0251 96280270</a><br><a href="mailto:gastro@kawentsmann.de">gastro@kawentsmann.de</a></p>
 </div>
-<details style="border-top: 1px solid #573047; padding-top: 16px"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Reservierung, Zahlung &amp; Allergene</summary><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #ecd9e2">Wir nehmen keine Reservierungen an und akzeptieren ausschließlich Kartenzahlung. Zu Allergenen berät dich unser Team gern am Tisch.</p></details>
+<details style="border-top: 1px solid #573047; padding-top: 16px"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Reservierung, Zahlung &amp; Allergene</summary><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #ecd9e2">Wir nehmen keine Reservierungen an und akzeptieren ausschließlich Kartenzahlung. Zu Allergenen berät Dich unser Team gern am Tisch.</p></details>
 <details style="border-top: 1px solid #573047; padding-top: 16px"><summary style="cursor: pointer; font-weight: 700; font-size: 17px">Vegan &amp; vegetarisch</summary><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #ecd9e2">Zimtschnecken und Kastenkuchen des Tages sind vegan, viele Stullen und Frühstückskomponenten vegetarisch. Kaffee gibt es mit Haferdrink oder laktosefreier Milch.</p></details>
 </div>
 </div>
@@ -267,6 +280,9 @@ abendStyle: isTag ? uns : sel,
 setTag: () => this.setState({ mode: 'tag' }),
 setAbend: () => this.setState({ mode: 'abend' }),
 status: o.status,
+meldungen: o.meldungen,
+sonder: o.sonder,
+hatSonder: o.hatSonder,
 today: o.today,
 dot: o.open ? '#2f9e5b' : '#c0392b',
 hours: o.hours.map(h => ({ ...h, style: 'display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-radius: 14px; font-size: 17px; ' + (h.isToday ? 'background: #FDD383; color: #2A1420; font-weight: 800' : 'background: #2A1420') })),

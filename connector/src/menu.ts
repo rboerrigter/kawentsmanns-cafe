@@ -30,6 +30,9 @@ export interface Tag {
 export interface Oeffnungszeiten {
   tage: Tag[];
   hinweis: string;
+  /* Nur Anzeige: werden beim Ändern der Wochentage unverändert mitgespeichert. */
+  meldungen?: { titel: string; text: string; ab?: string; bis?: string }[];
+  sondertage?: { datum: string; name: string; geschlossen: boolean; von: string; bis: string; hinweis?: string }[];
 }
 
 export class EingabeFehler extends Error {}
@@ -195,6 +198,10 @@ export function artikelZeile(a: Artikel) {
 export function zeitenText(z: Oeffnungszeiten) {
   return (
     z.tage.map(t => `- ${t.tag}: ${t.geschlossen ? 'geschlossen' : `${t.von} – ${t.bis} Uhr`}`).join('\n') +
-    (z.hinweis ? `\nHinweis: ${z.hinweis}` : '')
+    (z.hinweis ? `\nHinweis: ${z.hinweis}` : '') +
+    (z.sondertage?.length
+      ? `\n\nSondertage (gehen vor, verschwinden danach automatisch):\n${z.sondertage.map(s => `- ${s.datum} ${s.name}: ${s.geschlossen ? 'geschlossen' : `${s.von} – ${s.bis} Uhr`}${s.hinweis ? ` (${s.hinweis})` : ''}`).join('\n')}`
+      : '') +
+    (z.meldungen?.length ? `\n\nMeldungen oben auf der Seite:\n${z.meldungen.map(m => `- ${m.titel}: ${m.text}${m.bis ? ` (bis ${m.bis.replace('T', ' ')})` : ''}`).join('\n')}` : '')
   );
 }

@@ -43,5 +43,50 @@
       "bis": "20:00"
     }
   ],
-  "hinweis": ""
+  "hinweis": "",
+  "meldungen": [
+    {
+      "titel": "Weihnachtsfeier am 18.12.2026",
+      "text": "Am Freitag haben wir ab 17:00 Uhr geschlossen – drinnen und draußen ist dann geschlossene Gesellschaft. Bis dahin sind wir gern für Dich da, und ab Samstag, 9:30 Uhr, freuen wir uns wieder auf Deinen Besuch.",
+      "bis": "2026-12-19T00:01"
+    }
+  ],
+  "sondertage": [
+    {
+      "datum": "2026-12-18",
+      "name": "Weihnachtsfeier",
+      "geschlossen": false,
+      "von": "09:30",
+      "bis": "17:00",
+      "hinweis": "Ab 17:00 Uhr geschlossene Gesellschaft, drinnen und draußen"
+    },
+    {
+      "datum": "2026-12-24",
+      "name": "Heiligabend",
+      "geschlossen": false,
+      "von": "09:30",
+      "bis": "14:00"
+    },
+    {
+      "datum": "2026-12-25",
+      "name": "1. Weihnachtsfeiertag",
+      "geschlossen": true,
+      "von": "09:30",
+      "bis": "24:00"
+    },
+    {
+      "datum": "2026-12-26",
+      "name": "2. Weihnachtsfeiertag",
+      "geschlossen": true,
+      "von": "09:30",
+      "bis": "24:00"
+    },
+    {
+      "datum": "2027-01-01",
+      "name": "Neujahr",
+      "geschlossen": true,
+      "von": "09:30",
+      "bis": "24:00"
+    }
+  ]
 }

@@ -14,6 +14,8 @@ const DC_WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
 let MENU = [];
 let HOURS = [];      // [wochentag 0=So, name, von (Stunden), bis (Stunden), geschlossen]
 let HOURS_NOTE = '';
+let SPECIAL = [];    // Sondertage: {datum, name, geschlossen, von, bis, hinweis}
+let NOTICES = [];    // Meldungen oben auf der Seite: {titel, text, ab, bis} – Zeiten in Ortszeit Münster
 const DC_DAYS = { Sonntag: 0, Montag: 1, Dienstag: 2, Mittwoch: 3, Donnerstag: 4, Freitag: 5, Samstag: 6 };
 const DC_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
@@ -27,29 +29,52 @@ async function dcLoadData() {
   }));
   HOURS = zeiten.tage.map(t => [DC_DAYS[t.tag], t.tag, dcHours(t.von), dcHours(t.bis), !!t.geschlossen]);
   HOURS_NOTE = zeiten.hinweis || '';
+  SPECIAL = (zeiten.sondertage || []).slice().sort((a, b) => (a.datum < b.datum ? -1 : 1));
+  NOTICES = zeiten.meldungen || [];
 }
 
 function fmtH(x) { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
 function dcTime(r) { return r[4] ? 'geschlossen' : fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr'; }
+/* Uhrzeit in Münster, unabhängig von der Zeitzone des Geräts. */
+function dcNow() {
+  const p = {};
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { date: p.year + '-' + p.month + '-' + p.day, time: p.hour + ':' + p.minute };
+}
+function dcAddDays(date, n) { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function dcWeekday(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }
+/* Zeiten eines Datums: Sondertag vor regulärem Wochentag. */
+function dcHoursFor(date) {
+  const wd = dcWeekday(date), r = HOURS.find(x => x[0] === wd) || [wd, '', 0, 0, true];
+  const s = SPECIAL.find(x => x.datum === date);
+  return s ? [wd, r[1], dcHours(s.von), dcHours(s.bis), !!s.geschlossen] : r;
+}
 function openInfo() {
-  const n = new Date(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
-  const r = HOURS.find(x => x[0] === d) || [d, '', 0, 0, true];
+  const now = dcNow(), d = dcWeekday(now.date), h = dcHours(now.time), r = dcHoursFor(now.date);
   const open = !r[4] && h >= r[2] && h < r[3];
   let status;
   if (open) status = 'Jetzt geöffnet · bis ' + fmtH(r[3]) + ' Uhr';
   else if (!r[4] && h < r[2]) status = 'Öffnet heute um ' + fmtH(r[2]) + ' Uhr';
   else {
     status = 'Heute geschlossen';
-    for (let i = 1; i <= 7; i++) {
-      const nx = HOURS.find(x => x[0] === (d + i) % 7);
-      if (nx && !nx[4]) { status = 'Geschlossen · ' + (i === 1 ? 'morgen' : nx[1]) + ' ab ' + fmtH(nx[2]) + ' Uhr'; break; }
+    for (let i = 1; i <= 14; i++) {
+      const nx = dcHoursFor(dcAddDays(now.date, i));
+      if (!nx[4]) { status = 'Geschlossen · ' + (i === 1 ? 'morgen' : nx[1]) + ' ab ' + fmtH(nx[2]) + ' Uhr'; break; }
     }
   }
   if (HOURS_NOTE) status += ' · ' + HOURS_NOTE;
+  /* Sondertage verschwinden am Folgetag um 00:01 Uhr. */
+  const ab = now.time === '00:00' ? dcAddDays(now.date, -1) : now.date, jetzt = now.date + 'T' + now.time;
+  const sonder = SPECIAL.filter(s => s.datum >= ab).map(s => {
+    const [y, m, t] = s.datum.split('-').map(Number);
+    return { tag: DC_SHORT[dcWeekday(s.datum)] + ', ' + t + '.' + m + '.' + y, name: s.name, time: dcTime(dcHoursFor(s.datum)), note: s.hinweis || '', hasNote: !!s.hinweis };
+  });
   return {
-    open, status,
+    open, status, sonder, hatSonder: sonder.length > 0,
+    meldungen: NOTICES.filter(n => (!n.ab || jetzt >= n.ab) && (!n.bis || jetzt < n.bis)),
     today: r[4] ? 'Heute geschlossen' : 'Heute ' + fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr',
-    hours: HOURS.map(x => ({ day: x[1], time: dcTime(x), isToday: x[0] === d }))
+    hours: HOURS.map(x => ({ day: x[1], time: dcTime(x[0] === d ? r : x), isToday: x[0] === d }))
   };
 }
 /* Kurzfassung für Fußzeilen: aufeinanderfolgende Tage mit gleichen Zeiten zusammenfassen. */
@@ -131,6 +156,9 @@ async function mount(C) {
   catch (e) { console.error('Speisekarte/Öffnungszeiten konnten nicht geladen werden', e); }
   dcInst = new C();
   dcRender();
+  /* Offene Seiten aktuell halten: Meldungen, Sondertage und Status ohne Neuladen umschalten. */
+  let stand = JSON.stringify(openInfo());
+  setInterval(() => { const neu = JSON.stringify(openInfo()); if (neu !== stand) { stand = neu; dcRender(); } }, 20000);
   if (location.hash.length > 1) {
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t) t.scrollIntoView();

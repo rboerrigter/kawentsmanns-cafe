@@ -22,6 +22,11 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 </helmet>
 <div style="font-family: 'DM Sans', sans-serif; color: #1F1A1C; background: #F7F4F1; overflow: hidden">
 
+<!-- Aktuelle Meldung (zeitgesteuert) -->
+<sc-for list="{{meldungen}}" as="n" hint-placeholder-count="1">
+<aside aria-label="Aktueller Hinweis" style="background: #7A2343; color: #ffffff"><p style="max-width: 1320px; margin: 0 auto; padding: 12px 32px; font-size: 15px; line-height: 1.5; text-align: center; text-wrap: balance"><strong>{{n.titel}}</strong> · {{n.text}}</p></aside>
+</sc-for>
+
 <!-- Header -->
 <header style="background: #F7F4F1; border-bottom: 1px solid #1F1A1C">
 <div style="max-width: 1320px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px">
@@ -86,7 +91,7 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
 <button class="vt" role="tab" aria-selected="{{t.active}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
 </sc-for>
-<p style="margin: 18px 0 0; font-size: 14px; line-height: 1.6; padding: 0 18px">Alle Preise in Euro inkl. MwSt. Allergene erfragst du bei unserem Team.</p>
+<p style="margin: 18px 0 0; font-size: 14px; line-height: 1.6; padding: 0 18px">Alle Preise in Euro inkl. MwSt. Allergene erfragst Du bei unserem Team.</p>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; columns: 400px 2; column-gap: 48px">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
@@ -127,7 +132,7 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 </figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
 <img src="/_blob/aac76c1d62b2c95aa61da4dc08afdd9d" alt="Regale unter dem Oberlicht hinter der Theke" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
-<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">04 · Zeit</span><span style="font-size: 16px; line-height: 1.55">Bedienung am Tisch, keine Reservierung, kein Druck. Bleib, so lange du magst.</span></figcaption>
+<figcaption style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1F1A1C; padding-top: 12px"><span class="lbl">04 · Zeit</span><span style="font-size: 16px; line-height: 1.55">Bedienung am Tisch, keine Reservierung, kein Druck. Bleib, so lange Du magst.</span></figcaption>
 </figure>
 </div>
 </div>
@@ -145,6 +150,14 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 <sc-for list="{{hours}}" as="h" hint-placeholder-count="7">
 <div style="{{h.style}}"><span>{{h.day}}</span><span style="font-family: 'DM Mono', monospace">{{h.time}}</span></div>
 </sc-for>
+<sc-if value="{{hatSonder}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<span class="lbl" style="color: #7A2343; padding: 14px 12px 6px">Rund um Weihnachten &amp; Neujahr</span>
+<sc-for list="{{sonder}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 12px; font-size: 16px; line-height: 1.45; border-bottom: 1px solid #d8cfc9"><span style="flex: 1 1 200px; min-width: 0"><strong>{{s.tag}}</strong> · {{s.name}}<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><br><span style="font-size: 14px">{{s.note}}</span></sc-if></span><span style="font-weight: 700; white-space: nowrap">{{s.time}}</span></div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 </section>
 
@@ -156,7 +169,7 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 14px"><span class="lbl" style="color: #EBC3CD">Nº 05 — Die Werkstatt hinter dem Café</span><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: 0.9; text-transform: uppercase">Menschen statt Fließbänder</h2></div>
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #e9e2de">Seit 2016 bauen wir im Münsterland Möbel: in eigener Tischlerei, Schlosserei und Pulverbeschichtung in Nottuln. Über 40 Menschen planen, schweißen, schleifen und ölen dort – für Wohnungen, Küchen, Büros und Gastronomien.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #e9e2de">Das Kawentsmanns ist unser Showroom zum Anfassen. Gefällt dir ein Tisch, eine Bank oder ein Hocker? Fast alles kannst du kaufen – in deinem Wunschmaß und in vielen RAL-Farben.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #e9e2de">Das Kawentsmanns ist unser Showroom zum Anfassen. Gefällt Dir ein Tisch, eine Bank oder ein Hocker? Fast alles kannst Du kaufen – in Deinem Wunschmaß und in vielen RAL-Farben.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="cta" href="https://kawentsmann.de/" style="background: #EBC3CD; color: #1F1A1C">Zum Onlineshop</a><a class="cta" href="https://kawentsmann.de/pages/termin-buchen" style="border: 1px solid #F7F4F1; color: #F7F4F1">Beratungstermin</a></div>
 </div>
 </div>
@@ -211,7 +224,7 @@ a{color:#1F1A1C}a:hover{color:#7A2343}
 <details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich reservieren?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Nein – komm einfach vorbei. Drinnen und auf den Terrassen findet sich fast immer ein Platz.</p></details>
 <details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich bar zahlen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Bei uns ist ausschließlich Kartenzahlung möglich.</p></details>
 <details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Gibt es vegane Optionen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Ja: Zimtschnecken und Kastenkuchen des Tages sind vegan, Kaffee gibt es mit Haferdrink.</p></details>
-<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Wo parke ich am besten?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Die Altstadt erreichst du am besten zu Fuß oder mit dem Rad. Parkhäuser liegen wenige Gehminuten entfernt.</p></details>
+<details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Wo parke ich am besten?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Die Altstadt erreichst Du am besten zu Fuß oder mit dem Rad. Parkhäuser liegen wenige Gehminuten entfernt.</p></details>
 <details style="border-bottom: 1px solid #d8cfc9; padding: 22px 0"><summary style="cursor: pointer; font-weight: 700; font-size: 18px">Kann ich die Möbel kaufen?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65">Ja. Sprich unser Team an oder besuche kawentsmann.de.</p></details>
 </div>
 </section>
@@ -236,7 +249,7 @@ const MENU = [
  {t:'Zum Frühstück',s:'Bis 17:00 Uhr',items:[
   ['Brotkorb','Drei Scheiben Brot mit Butter, Margarine oder Kräuterbutter','4,50'],
   ['Bircher Müsli','Haferflocken, Apfel, Hafermilch, Nüsse und Honig, serviert im Weckglas','4,90']]},
- {t:'Ergänze dein Frühstück',s:'(V) = vegetarisch',items:[
+ {t:'Ergänze Dein Frühstück',s:'(V) = vegetarisch',items:[
   ['Frischkäse (V)','','1,50'],['Gouda (V)','','2,00'],['Brie (V)','','2,00'],['Tomaten-Paprika-Hirtenkäse-Aufstrich (V)','','2,00'],['Curry-Dattel-Aufstrich (V)','','2,00'],['Avocado-Creme (V)','','2,50'],['Italienische Salami','','3,00'],['Serrano-Schinken','','3,50'],['Pulled Lachs','','3,50'],['Fruchtaufstrich (V)','','1,50'],['Nutella','','1,50'],['Ein gekochtes Ei (V)','','1,50'],['Zwei Spiegeleier (V)','','3,90'],['Rührei aus drei Eiern (V)','','4,90']]}]},
 {id:'herzhaft',label:'Stullen & Sandwiches',groups:[
  {t:'Stullen',s:'Bis 17:00 Uhr',items:[['Strammer-Max','Mit Butter, Serrano-Schinken und zwei Spiegeleiern','10,90'],['Brie-Dattel-Stulle','Mit Curry-Dattel-Aufstrich, Brie, Walnüssen, Rucola und Honig','10,90'],['Avocado-Tomate-Stulle (V)','Mit gesmashter Avocado, frischer Zitrone, Meersalz, Pfeffer und marinierten Tomatenwürfeln','11,90'],['+ Burrata','','3,20'],['+ Serrano-Schinken','','3,50'],['+ gekochtes Ei','','1,50']]},
@@ -267,10 +280,55 @@ const MENU = [
  {t:'Schaumwein',s:'0,1 l / 0,75 l',items:[['Secco DOC Frizzante','Villa Sandi, Venetien · Frisches Bukett nach Tropenfrucht','5,50 / 24,00'],['Crémant de Loire Brut','Bouvet Ladubay, Loire · Frisch, Noten von Ananas','7,50 / 37,00'],['Crémant de Loire Rosé','Bouvet Ladubay, Loire · Erdbeere und Waldhimbeere','7,50 / 37,00'],['Champagner Brut Grand Cru','Fromentin Leclapart, Bouzy · Pfirsich, Apfel, feine Perlage','79,00 (Fl.)'],['Champagner Rosé','Fromentin Leclapart, Bouzy · Johannis- und Walderdbeere','75,00 (Fl.)']]}]}
 ];
 const HOURS = [[1,'Montag',9.5,21],[2,'Dienstag',9.5,21],[3,'Mittwoch',9.5,21],[4,'Donnerstag',9.5,21],[5,'Freitag',9.5,24],[6,'Samstag',9.5,24],[0,'Sonntag',9.5,20]];
-function fmtH(x){const h=Math.floor(x),m=Math.round((x-h)*60);return h+':'+(m<10?'0':'')+m;}
-function openInfo(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const r=HOURS.find(x=>x[0]===d);const o=r[2],c=r[3];
- const open=h>=o&&h<c;return {open,today:'Heute '+fmtH(o)+' – '+fmtH(c)+' Uhr',status:open?('Jetzt geöffnet · bis '+fmtH(c)+' Uhr'):(h<o?('Öffnet heute um '+fmtH(o)+' Uhr'):'Geschlossen · morgen ab 9:30 Uhr'),
- hours:HOURS.map(x=>({day:x[1],time:fmtH(x[2])+' – '+fmtH(x[3])+' Uhr',isToday:x[0]===d}))};}
+const HOURS_NOTE = '';
+const SPECIAL = [{"datum": "2026-12-18", "name": "Weihnachtsfeier", "geschlossen": false, "von": "09:30", "bis": "17:00", "hinweis": "Ab 17:00 Uhr geschlossene Gesellschaft, drinnen und draußen"}, {"datum": "2026-12-24", "name": "Heiligabend", "geschlossen": false, "von": "09:30", "bis": "14:00"}, {"datum": "2026-12-25", "name": "1. Weihnachtsfeiertag", "geschlossen": true, "von": "09:30", "bis": "24:00"}, {"datum": "2026-12-26", "name": "2. Weihnachtsfeiertag", "geschlossen": true, "von": "09:30", "bis": "24:00"}, {"datum": "2027-01-01", "name": "Neujahr", "geschlossen": true, "von": "09:30", "bis": "24:00"}];
+const NOTICES = [{"titel": "Weihnachtsfeier am 18.12.2026", "text": "Am Freitag haben wir ab 17:00 Uhr geschlossen – drinnen und draußen ist dann geschlossene Gesellschaft. Bis dahin sind wir gern für Dich da, und ab Samstag, 9:30 Uhr, freuen wir uns wieder auf Deinen Besuch.", "bis": "2026-12-19T00:01"}];
+const DC_SHORT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+function dcHours(s) { const [h, m] = String(s || '0:00').split(':').map(Number); return h + (m || 0) / 60; }
+function fmtH(x) { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+function dcTime(r) { return r[4] ? 'geschlossen' : fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr'; }
+/* Uhrzeit in Münster, unabhängig von der Zeitzone des Geräts. */
+function dcNow() {
+  const p = {};
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { date: p.year + '-' + p.month + '-' + p.day, time: p.hour + ':' + p.minute };
+}
+function dcAddDays(date, n) { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function dcWeekday(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }
+/* Zeiten eines Datums: Sondertag vor regulärem Wochentag. */
+function dcHoursFor(date) {
+  const wd = dcWeekday(date), r = HOURS.find(x => x[0] === wd) || [wd, '', 0, 0, true];
+  const s = SPECIAL.find(x => x.datum === date);
+  return s ? [wd, r[1], dcHours(s.von), dcHours(s.bis), !!s.geschlossen] : r;
+}
+function openInfo() {
+  const now = dcNow(), d = dcWeekday(now.date), h = dcHours(now.time), r = dcHoursFor(now.date);
+  const open = !r[4] && h >= r[2] && h < r[3];
+  let status;
+  if (open) status = 'Jetzt geöffnet · bis ' + fmtH(r[3]) + ' Uhr';
+  else if (!r[4] && h < r[2]) status = 'Öffnet heute um ' + fmtH(r[2]) + ' Uhr';
+  else {
+    status = 'Heute geschlossen';
+    for (let i = 1; i <= 14; i++) {
+      const nx = dcHoursFor(dcAddDays(now.date, i));
+      if (!nx[4]) { status = 'Geschlossen · ' + (i === 1 ? 'morgen' : nx[1]) + ' ab ' + fmtH(nx[2]) + ' Uhr'; break; }
+    }
+  }
+  if (HOURS_NOTE) status += ' · ' + HOURS_NOTE;
+  /* Sondertage verschwinden am Folgetag um 00:01 Uhr. */
+  const ab = now.time === '00:00' ? dcAddDays(now.date, -1) : now.date, jetzt = now.date + 'T' + now.time;
+  const sonder = SPECIAL.filter(s => s.datum >= ab).map(s => {
+    const [y, m, t] = s.datum.split('-').map(Number);
+    return { tag: DC_SHORT[dcWeekday(s.datum)] + ', ' + t + '.' + m + '.' + y, name: s.name, time: dcTime(dcHoursFor(s.datum)), note: s.hinweis || '', hasNote: !!s.hinweis };
+  });
+  return {
+    open, status, sonder, hatSonder: sonder.length > 0,
+    meldungen: NOTICES.filter(n => (!n.ab || jetzt >= n.ab) && (!n.bis || jetzt < n.bis)),
+    today: r[4] ? 'Heute geschlossen' : 'Heute ' + fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr',
+    hours: HOURS.map(x => ({ day: x[1], time: dcTime(x[0] === d ? r : x), isToday: x[0] === d }))
+  };
+}
 function menuTabs(self,on,off){const cur=(self.state&&self.state.tab)||'fruehstueck';
  return {tabs:MENU.map(t=>({label:t.label,active:t.id===cur,style:t.id===cur?on:off,pick:()=>self.setState({tab:t.id})})),
  groups:(MENU.find(t=>t.id===cur)||MENU[0]).groups.map(g=>({t:g.t,s:g.s||'',hasS:!!g.s,items:g.items.map(i=>({n:i[0],d:i[1],p:i[2],hasD:!!i[1]}))}))};}
@@ -283,6 +341,9 @@ const off = 'background: transparent; color: #1F1A1C';
 const m = menuTabs(this, on, off);
 return {
 status: o.status,
+meldungen: o.meldungen,
+sonder: o.sonder,
+hatSonder: o.hatSonder,
 today: o.today,
 dot: o.open ? '#3fbf73' : '#e05a4f',
 hours: o.hours.map(h => ({ ...h, style: 'display: flex; justify-content: space-between; gap: 16px; padding: 16px 12px; font-size: 18px; border-bottom: 1px solid #d8cfc9; ' + (h.isToday ? 'background: #EBC3CD; font-weight: 700' : '') })),

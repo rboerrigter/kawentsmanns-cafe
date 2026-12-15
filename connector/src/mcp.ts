@@ -28,6 +28,7 @@ const ANLEITUNG = `Redaktion der Website von Kawentsmanns Café & Tagesbar.
 Mitarbeitende ohne Technikkenntnisse ändern hier Speisekarte, Öffnungszeiten, Texte, Bilder und die Speisekarten-PDF.
 - Jede Änderung wird sofort gespeichert und ist nach ca. 1–2 Minuten auf der Website zu sehen. Sag das nach jeder Änderung.
 - Speisekarte und Öffnungszeiten nur mit den Speisekarten- bzw. Öffnungszeiten-Werkzeugen ändern, nie mit text_ersetzen.
+- Gäste werden geduzt, die Anrede immer groß: Du, Dich, Dir, Dein, Ihr, Euch, Euer.
 - Preise in Euro mit Komma, ohne €-Zeichen: "5,50", mehrere Größen "3,20 / 5,90".
 - Ist unklar, welcher Artikel gemeint ist, erst speisekarte_anzeigen mit suche aufrufen.
 - Vor dem Entfernen von Artikeln oder Gruppen und vor aenderung_rueckgaengig kurz nachfragen.

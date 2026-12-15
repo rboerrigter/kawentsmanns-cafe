@@ -21,6 +21,11 @@ a{color:#843355}a:hover{color:#5e2039}
 </helmet>
 <div style="font-family: Urbanist, sans-serif; color: #44668c; background: #ffffff; overflow: hidden">
 
+<!-- Aktuelle Meldung (zeitgesteuert) -->
+<sc-for list="{{meldungen}}" as="n" hint-placeholder-count="1">
+<aside aria-label="Aktueller Hinweis" style="background: #F5B0CF; color: #5e2039"><p style="max-width: 1240px; margin: 0 auto; padding: 12px 32px; font-size: 15px; line-height: 1.5; text-align: center; text-wrap: balance"><strong>{{n.titel}}</strong> · {{n.text}}</p></aside>
+</sc-for>
+
 <!-- Info-Leiste -->
 <div style="background: #FDD383; color: #5e2039; font-size: 14px; font-weight: 600">
 <div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: center">
@@ -51,7 +56,7 @@ a{color:#843355}a:hover{color:#5e2039}
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-family: 'Poiret One', sans-serif; font-size: 28px; letter-spacing: 3px; color: #F5B0CF; text-transform: uppercase">Café &amp; Tagesbar am Spiekerhof</p>
 <h1 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(64px, 9vw, 132px); line-height: 0.9; text-transform: uppercase; letter-spacing: 1px">Kaffee am Morgen.<br><span style="color: #FDD383">Wein am Abend.</span></h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.6; max-width: 540px; color: #fbe9f1">Mitten in Münsters Altstadt, direkt an der Aa: Frühstück bis 17 Uhr, Kuchen aus der Vitrine, Spritz in der Abendsonne – und fast alles, worauf du sitzt, haben wir selbst gebaut.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; max-width: 540px; color: #fbe9f1">Mitten in Münsters Altstadt, direkt an der Aa: Frühstück bis 17 Uhr, Kuchen aus der Vitrine, Spritz in der Abendsonne – und fast alles, worauf Du sitzt, haben wir selbst gebaut.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a class="btn" href="#menu" style="background: #FDD383; color: #5e2039">Speisekarte ansehen</a>
 <a class="btn" href="#zeiten" style="border: 2px solid #F5B0CF; color: #ffffff">Öffnungszeiten</a>
@@ -84,16 +89,16 @@ a{color:#843355}a:hover{color:#5e2039}
 <section aria-label="Auf einen Blick" style="max-width: 1240px; margin: -48px auto 0; padding: 0 32px; position: relative">
 <div style="background: #ffffff; border-radius: 24px; box-shadow: 0 18px 50px rgba(94,32,57,0.16); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0">
 <div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Täglich ab 9:30</span><span style="font-size: 15px">Montag bis Sonntag geöffnet</span></div>
-<div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Frühstück bis 17 Uhr</span><span style="font-size: 15px">Stullen, Sandwiches &amp; Waffeln auch</span></div>
+<div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Frühstück bis 17 Uhr</span><span style="font-size: 15px">Stullen, Sandwiches &amp; Waffeln</span></div>
 <div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Fr &amp; Sa bis 24 Uhr</span><span style="font-size: 15px">Die Tagesbar wird zur Abendbar</span></div>
-<div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Nur Kartenzahlung</span><span style="font-size: 15px">Wir bedienen dich am Tisch</span></div>
+<div style="padding: 28px 30px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'League Gothic', sans-serif; font-size: 34px; color: #843355; text-transform: uppercase">Nur Kartenzahlung</span><span style="font-size: 15px">Wir bedienen Dich am Tisch</span></div>
 </div>
 </section>
 
 <!-- Willkommen -->
 <section style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 100px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<h2 style="margin: 0; font-family: 'Poiret One', sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 68px); line-height: 1.05; color: #843355; text-transform: uppercase">Schön, dass<br>du da bist!</h2>
+<h2 style="margin: 0; font-family: 'Poiret One', sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 68px); line-height: 1.05; color: #843355; text-transform: uppercase">Schön, dass<br>Du da bist!</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.7">Im Kawentsmanns trifft Genuss auf Geselligkeit. Wo früher Stempel Weichert am Spiekerhof zu Hause war, haben wir einen Ort zum Entschleunigen gebaut: rosa Decke, bordeauxfarbene Theke, tiefe Fensternischen aus Eiche und zwei Terrassen, auf denen man in der Sonne den Tag vergisst.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.7">Morgens gibt es Kaffee aus unserer Hausröstung und frisches Frühstück, mittags Stullen und Sandwiches, nachmittags Kuchen und Waffeln. Ab dem frühen Abend wird aus dem Café eine Tagesbar mit Spritz, Wein und Cocktails.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 700; color: #843355">Familien, Hundefreunde und alle, die einfach mal sitzen bleiben wollen: Ihr seid herzlich willkommen.</p>
@@ -109,7 +114,7 @@ a{color:#843355}a:hover{color:#5e2039}
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
 <h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95; color: #843355; text-transform: uppercase">Ein Tag im Kawentsmanns</h2>
-<p style="margin: 0; font-size: 18px; max-width: 420px; line-height: 1.6">Vom ersten Espresso bis zum letzten Glas Grauburgunder – so sieht dein Tag bei uns aus.</p>
+<p style="margin: 0; font-size: 18px; max-width: 420px; line-height: 1.6">Vom ersten Espresso bis zum letzten Glas Grauburgunder – so sieht Dein Tag bei uns aus.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
 <div style="background: #FDD383; border-radius: 24px; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; color: #5e2039">
@@ -168,7 +173,7 @@ a{color:#843355}a:hover{color:#5e2039}
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
-<p style="margin: 0; font-size: 15px; line-height: 1.6; max-width: 680px">Alle Preise in Euro inkl. MwSt. · Bei uns ist ausschließlich Kartenzahlung möglich · Allergene erfragst du jederzeit bei unserem Team.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; max-width: 680px">Alle Preise in Euro inkl. MwSt. · Bei uns ist ausschließlich Kartenzahlung möglich · Allergene erfragst Du jederzeit bei unserem Team.</p>
 <a class="btn" href="https://cafe.kawentsmann.de/wp-content/uploads/2026/10/Speisekarte2026.pdf" style="background: #843355; color: #ffffff">Speisekarte als PDF</a>
 </div>
 </div>
@@ -177,8 +182,8 @@ a{color:#843355}a:hover{color:#5e2039}
 <!-- Partner -->
 <section style="max-width: 1240px; margin: 0 auto; padding: 110px 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95; color: #843355; text-transform: uppercase">Handwerk trifft Handwerk</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.7">Was wir nicht selbst machen, kommt von Zulieferern aus der Region – Menschen, die ihr Handwerk mit derselben Leidenschaft ausüben wie wir in unserer Werkstatt. Für uns die beste Kombination – für dich.</p>
+<h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95; color: #843355; text-transform: uppercase">Handwerk trifft Genuss</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.7">Was wir nicht selbst machen, kommt von Zulieferern aus der Region – Menschen, die ihr Handwerk mit derselben Leidenschaft ausüben wie wir in unserer Werkstatt. Für uns die beste Kombination – für Dich.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px">
 <div style="border: 2px solid #F5B0CF; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
@@ -210,9 +215,9 @@ a{color:#843355}a:hover{color:#5e2039}
 </div>
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-family: 'Poiret One', sans-serif; font-size: 24px; letter-spacing: 3px; color: #F5B0CF">WUSSTEST DU SCHON?</p>
-<h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Fast alles hier ist <span style="color: #FDD383">selbst gemacht.</span></h2>
+<h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: clamp(52px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Fast alles hier ist <span style="color: #FDD383">selbst gefertigt.</span></h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.7; color: #fbe9f1">Seit 2016 betreiben wir mit viel Leidenschaft eine Möbelmanufaktur im Münsterland: KAWENTSMANN. In unserer eigenen Tischlerei, Schlosserei und Pulverbeschichtung entsteht jedes Stück von Hand – Design und Handwerk arbeiten bei uns Hand in Hand.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #fbe9f1">Der Tisch, an dem du sitzt, wäre etwas für dein Zuhause? Unsere Möbel sind kaufbar – sprich unser Team an oder stöbere im Onlineshop.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #fbe9f1">Unsere Möbel kannst Du kaufen – sprich unser Team einfach an oder stöbere im Onlineshop.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a class="btn" href="https://kawentsmann.de/" style="background: #FDD383; color: #5e2039">Möbel entdecken</a>
 <a class="btn" href="https://kawentsmann.de/pages/termin-buchen" style="border: 2px solid #F5B0CF; color: #ffffff">Beratung buchen</a>
@@ -225,7 +230,7 @@ a{color:#843355}a:hover{color:#5e2039}
 <section style="max-width: 1240px; margin: 0 auto; padding: 110px 32px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 380px; min-width: 0; background: #FDD383; border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 18px; color: #5e2039">
 <h2 style="margin: 0; font-family: 'League Gothic', sans-serif; font-weight: 400; font-size: 56px; line-height: 0.95; text-transform: uppercase">Darf’s noch etwas sein?</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65">Schau an unserem Deko- und Accessoiresregal vorbei: Kaffeebohnen unserer Hausröstung, entkoffeinierter Manufakturkaffee, Münster-Häuschen, Wohnaccessoires und T-Shirts. Perfekt als kleines Geschenk – für Freunde oder für dich.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.65">Schau an unserem Deko- und Accessoiresregal vorbei: Kaffeebohnen unserer Hausröstung, entkoffeinierter Manufakturkaffee, Münster-Häuschen, Wohnaccessoires und T-Shirts. Perfekt als kleines Geschenk – für Freunde oder für Dich.</p>
 <img src="/_blob/73260085cd3b80fba24fba34fb8660cc" alt="Kaffeetüte KAWENTS_OHNE Manufakturkaffee" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; display: block; margin-top: auto">
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
@@ -239,7 +244,7 @@ a{color:#843355}a:hover{color:#5e2039}
 <figure style="margin: 0; background: #FDF3F7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><blockquote style="margin: 0; font-size: 18px; line-height: 1.55; color: #5e2039">„Ein lebhafter Laden in Rosa und Hellblau. Das Warten lohnt sich für den super cremigen Cheesecake.“</blockquote><figcaption style="font-size: 14px; font-weight: 700">RUMS Münster</figcaption></figure>
 <figure style="margin: 0; background: #FDF3F7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><blockquote style="margin: 0; font-size: 18px; line-height: 1.55; color: #5e2039">„Schönes Ambiente, gute Drinks – eine angenehme Ecke zum Entspannen.“</blockquote><figcaption style="font-size: 14px; font-weight: 700">Google-Bewertung</figcaption></figure>
 </div>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Kawentsmanns+Caf%C3%A9+Tagesbar+M%C3%BCnster" style="font-weight: 700; font-size: 16px">Hat es dir gefallen? Wir freuen uns über deine Bewertung bei Google →</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Kawentsmanns+Caf%C3%A9+Tagesbar+M%C3%BCnster" style="font-weight: 700; font-size: 16px">Hat es Dir gefallen? Wir freuen uns über Deine Bewertung bei Google →</a>
 </div>
 </section>
 
@@ -254,6 +259,14 @@ a{color:#843355}a:hover{color:#5e2039}
 <div style="{{h.style}}"><span>{{h.day}}</span><span>{{h.time}}</span></div>
 </sc-for>
 </div>
+<sc-if value="{{hatSonder}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; padding-top: 14px">
+<h3 style="margin: 0 0 6px; font-size: 19px; color: #843355">Rund um Weihnachten &amp; Neujahr</h3>
+<sc-for list="{{sonder}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 11px 14px; font-size: 16px; line-height: 1.45; border-bottom: 1px solid #e3eaf0"><span style="flex: 1 1 200px; min-width: 0"><strong>{{s.tag}}</strong> · {{s.name}}<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><br><span style="font-size: 14px">{{s.note}}</span></sc-if></span><span style="font-weight: 700; white-space: nowrap">{{s.time}}</span></div>
+</sc-for>
+</div>
+</sc-if>
 <p style="margin: 0; font-size: 15px; line-height: 1.6">Frühstück, Stullen, Sandwiches und Waffeln bis 17 Uhr · Kawentsbrett ab 15 Uhr. Keine Reservierung – komm einfach vorbei.</p>
 </div>
 <div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
@@ -316,7 +329,7 @@ const MENU = [
  {t:'Zum Frühstück',s:'Bis 17:00 Uhr',items:[
   ['Brotkorb','Drei Scheiben Brot mit Butter, Margarine oder Kräuterbutter','4,50'],
   ['Bircher Müsli','Haferflocken, Apfel, Hafermilch, Nüsse und Honig, serviert im Weckglas','4,90']]},
- {t:'Ergänze dein Frühstück',s:'(V) = vegetarisch',items:[
+ {t:'Ergänze Dein Frühstück',s:'(V) = vegetarisch',items:[
   ['Frischkäse (V)','','1,50'],['Gouda (V)','','2,00'],['Brie (V)','','2,00'],['Tomaten-Paprika-Hirtenkäse-Aufstrich (V)','','2,00'],['Curry-Dattel-Aufstrich (V)','','2,00'],['Avocado-Creme (V)','','2,50'],['Italienische Salami','','3,00'],['Serrano-Schinken','','3,50'],['Pulled Lachs','','3,50'],['Fruchtaufstrich (V)','','1,50'],['Nutella','','1,50'],['Ein gekochtes Ei (V)','','1,50'],['Zwei Spiegeleier (V)','','3,90'],['Rührei aus drei Eiern (V)','','4,90']]}]},
 {id:'herzhaft',label:'Stullen & Sandwiches',groups:[
  {t:'Stullen',s:'Bis 17:00 Uhr',items:[['Strammer-Max','Mit Butter, Serrano-Schinken und zwei Spiegeleiern','10,90'],['Brie-Dattel-Stulle','Mit Curry-Dattel-Aufstrich, Brie, Walnüssen, Rucola und Honig','10,90'],['Avocado-Tomate-Stulle (V)','Mit gesmashter Avocado, frischer Zitrone, Meersalz, Pfeffer und marinierten Tomatenwürfeln','11,90'],['+ Burrata','','3,20'],['+ Serrano-Schinken','','3,50'],['+ gekochtes Ei','','1,50']]},
@@ -347,10 +360,55 @@ const MENU = [
  {t:'Schaumwein',s:'0,1 l / 0,75 l',items:[['Secco DOC Frizzante','Villa Sandi, Venetien · Frisches Bukett nach Tropenfrucht','5,50 / 24,00'],['Crémant de Loire Brut','Bouvet Ladubay, Loire · Frisch, Noten von Ananas','7,50 / 37,00'],['Crémant de Loire Rosé','Bouvet Ladubay, Loire · Erdbeere und Waldhimbeere','7,50 / 37,00'],['Champagner Brut Grand Cru','Fromentin Leclapart, Bouzy · Pfirsich, Apfel, feine Perlage','79,00 (Fl.)'],['Champagner Rosé','Fromentin Leclapart, Bouzy · Johannis- und Walderdbeere','75,00 (Fl.)']]}]}
 ];
 const HOURS = [[1,'Montag',9.5,21],[2,'Dienstag',9.5,21],[3,'Mittwoch',9.5,21],[4,'Donnerstag',9.5,21],[5,'Freitag',9.5,24],[6,'Samstag',9.5,24],[0,'Sonntag',9.5,20]];
-function fmtH(x){const h=Math.floor(x),m=Math.round((x-h)*60);return h+':'+(m<10?'0':'')+m;}
-function openInfo(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const r=HOURS.find(x=>x[0]===d);const o=r[2],c=r[3];
- const open=h>=o&&h<c;return {open,today:'Heute '+fmtH(o)+' – '+fmtH(c)+' Uhr',status:open?('Jetzt geöffnet · bis '+fmtH(c)+' Uhr'):(h<o?('Öffnet heute um '+fmtH(o)+' Uhr'):'Geschlossen · morgen ab 9:30 Uhr'),
- hours:HOURS.map(x=>({day:x[1],time:fmtH(x[2])+' – '+fmtH(x[3])+' Uhr',isToday:x[0]===d}))};}
+const HOURS_NOTE = '';
+const SPECIAL = [{"datum": "2026-12-18", "name": "Weihnachtsfeier", "geschlossen": false, "von": "09:30", "bis": "17:00", "hinweis": "Ab 17:00 Uhr geschlossene Gesellschaft, drinnen und draußen"}, {"datum": "2026-12-24", "name": "Heiligabend", "geschlossen": false, "von": "09:30", "bis": "14:00"}, {"datum": "2026-12-25", "name": "1. Weihnachtsfeiertag", "geschlossen": true, "von": "09:30", "bis": "24:00"}, {"datum": "2026-12-26", "name": "2. Weihnachtsfeiertag", "geschlossen": true, "von": "09:30", "bis": "24:00"}, {"datum": "2027-01-01", "name": "Neujahr", "geschlossen": true, "von": "09:30", "bis": "24:00"}];
+const NOTICES = [{"titel": "Weihnachtsfeier am 18.12.2026", "text": "Am Freitag haben wir ab 17:00 Uhr geschlossen – drinnen und draußen ist dann geschlossene Gesellschaft. Bis dahin sind wir gern für Dich da, und ab Samstag, 9:30 Uhr, freuen wir uns wieder auf Deinen Besuch.", "bis": "2026-12-19T00:01"}];
+const DC_SHORT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+function dcHours(s) { const [h, m] = String(s || '0:00').split(':').map(Number); return h + (m || 0) / 60; }
+function fmtH(x) { const h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+function dcTime(r) { return r[4] ? 'geschlossen' : fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr'; }
+/* Uhrzeit in Münster, unabhängig von der Zeitzone des Geräts. */
+function dcNow() {
+  const p = {};
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return { date: p.year + '-' + p.month + '-' + p.day, time: p.hour + ':' + p.minute };
+}
+function dcAddDays(date, n) { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function dcWeekday(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }
+/* Zeiten eines Datums: Sondertag vor regulärem Wochentag. */
+function dcHoursFor(date) {
+  const wd = dcWeekday(date), r = HOURS.find(x => x[0] === wd) || [wd, '', 0, 0, true];
+  const s = SPECIAL.find(x => x.datum === date);
+  return s ? [wd, r[1], dcHours(s.von), dcHours(s.bis), !!s.geschlossen] : r;
+}
+function openInfo() {
+  const now = dcNow(), d = dcWeekday(now.date), h = dcHours(now.time), r = dcHoursFor(now.date);
+  const open = !r[4] && h >= r[2] && h < r[3];
+  let status;
+  if (open) status = 'Jetzt geöffnet · bis ' + fmtH(r[3]) + ' Uhr';
+  else if (!r[4] && h < r[2]) status = 'Öffnet heute um ' + fmtH(r[2]) + ' Uhr';
+  else {
+    status = 'Heute geschlossen';
+    for (let i = 1; i <= 14; i++) {
+      const nx = dcHoursFor(dcAddDays(now.date, i));
+      if (!nx[4]) { status = 'Geschlossen · ' + (i === 1 ? 'morgen' : nx[1]) + ' ab ' + fmtH(nx[2]) + ' Uhr'; break; }
+    }
+  }
+  if (HOURS_NOTE) status += ' · ' + HOURS_NOTE;
+  /* Sondertage verschwinden am Folgetag um 00:01 Uhr. */
+  const ab = now.time === '00:00' ? dcAddDays(now.date, -1) : now.date, jetzt = now.date + 'T' + now.time;
+  const sonder = SPECIAL.filter(s => s.datum >= ab).map(s => {
+    const [y, m, t] = s.datum.split('-').map(Number);
+    return { tag: DC_SHORT[dcWeekday(s.datum)] + ', ' + t + '.' + m + '.' + y, name: s.name, time: dcTime(dcHoursFor(s.datum)), note: s.hinweis || '', hasNote: !!s.hinweis };
+  });
+  return {
+    open, status, sonder, hatSonder: sonder.length > 0,
+    meldungen: NOTICES.filter(n => (!n.ab || jetzt >= n.ab) && (!n.bis || jetzt < n.bis)),
+    today: r[4] ? 'Heute geschlossen' : 'Heute ' + fmtH(r[2]) + ' – ' + fmtH(r[3]) + ' Uhr',
+    hours: HOURS.map(x => ({ day: x[1], time: dcTime(x[0] === d ? r : x), isToday: x[0] === d }))
+  };
+}
 function menuTabs(self,on,off){const cur=(self.state&&self.state.tab)||'fruehstueck';
  return {tabs:MENU.map(t=>({label:t.label,active:t.id===cur,style:t.id===cur?on:off,pick:()=>self.setState({tab:t.id})})),
  groups:(MENU.find(t=>t.id===cur)||MENU[0]).groups.map(g=>({t:g.t,s:g.s||'',hasS:!!g.s,items:g.items.map(i=>({n:i[0],d:i[1],p:i[2],hasD:!!i[1]}))}))};}
@@ -363,6 +421,9 @@ const off = 'background: #ffffff; color: #843355';
 const m = menuTabs(this, on, off);
 return {
 status: o.status,
+meldungen: o.meldungen,
+sonder: o.sonder,
+hatSonder: o.hatSonder,
 dot: o.open ? '#2f9e5b' : '#c0392b',
 hours: o.hours.map(h => ({ ...h, style: 'display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 12px; font-size: 17px; ' + (h.isToday ? 'background: #FDD383; color: #5e2039; font-weight: 800' : 'border-bottom: 1px solid #e3eaf0') })),
 tabs: m.tabs,
